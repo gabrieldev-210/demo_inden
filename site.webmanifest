@@ -1,0 +1,16 @@
+{
+  "name": "INDEN — Instituto Nacional de Diabetes, Endocrinología y Nutrición",
+  "short_name": "INDEN",
+  "description": "Hospital especializado en diabetes, endocrinología y nutrición en Santo Domingo.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7fafc",
+  "theme_color": "#123b6d",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "99x99",
+      "type": "image/png"
+    }
+  ]
+}
