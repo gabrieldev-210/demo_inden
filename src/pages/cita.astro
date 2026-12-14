@@ -1,0 +1,155 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Section from '../components/ui/Section.astro';
+import Icon from '../components/ui/Icon.astro';
+import AppointmentForm from '../components/forms/AppointmentForm.astro';
+import { getDoctors, getSpecialties } from '../lib/content';
+import site from '../data/site.json';
+
+const specialties = (await getSpecialties()).map((specialty) => ({
+  slug: specialty.slug,
+  title: specialty.title,
+}));
+const doctors = (await getDoctors()).map((doctor) => ({
+  slug: doctor.slug,
+  name: doctor.name,
+  specialty: doctor.specialty,
+  specialtyLabel: doctor.specialtyLabel,
+}));
+
+const checklist = [
+  'Documento de identidad.',
+  'Carné del seguro de salud, si aplica.',
+  'Resultados de laboratorio o estudios previos.',
+  'Lista de medicamentos que tomas actualmente.',
+  'Llegar 15 minutos antes de tu cita.',
+];
+---
+
+<BaseLayout
+  title="Solicitar cita"
+  description="Solicita una cita en el INDEN. Elige especialidad, médico y completa tus datos. Te contactaremos para confirmar disponibilidad."
+>
+  <PageHero
+    eyebrow="Citas"
+    title="Solicita tu cita"
+    description="Completa el formulario y el equipo del INDEN se comunicará contigo para confirmar tu cita."
+    image="/images/consultation.jpg"
+    imageAlt="Consulta médica en el INDEN"
+    breadcrumbs={[{ label: 'Solicitar cita' }]}
+    compact
+  />
+
+  <Section>
+    <div class="appointment-layout">
+      <AppointmentForm specialties={specialties} doctors={doctors} />
+
+      <aside class="appointment-aside">
+        <div class="card appointment-aside__card">
+          <span class="icon-badge"><Icon name="check" size={22} /></span>
+          <h2>Antes de tu cita</h2>
+          <ul>
+            {checklist.map((item) => (
+              <li><Icon name="check" size={15} /> {item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="card appointment-aside__card appointment-aside__card--accent">
+          <span class="icon-badge icon-badge--accent"><Icon name="message-circle" size={22} /></span>
+          <h2>¿Prefieres hablar con alguien?</h2>
+          <p>Llámanos o escríbenos por WhatsApp. Estamos disponibles en horario laboral.</p>
+          <a class="link-arrow" href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>
+            <Icon name="phone" size={16} /> {site.phone}
+          </a>
+          <a class="link-arrow" href={site.whatsappUrl} target="_blank" rel="noopener">
+            <Icon name="message-circle" size={16} /> Escribir por WhatsApp
+          </a>
+        </div>
+
+        <div class="card appointment-aside__card">
+          <span class="icon-badge"><Icon name="clock" size={22} /></span>
+          <h2>Horario</h2>
+          <p>{site.hours}</p>
+          <div class="appointment-aside__note">
+            <Icon name="map-pin" size={16} />
+            <span>{site.address}, {site.city}</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .appointment-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.75fr);
+    gap: clamp(2rem, 5vw, 3.5rem);
+    align-items: start;
+  }
+
+  .appointment-aside {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .appointment-aside__card {
+    gap: 0.7rem;
+    padding: 1.35rem;
+  }
+
+  .appointment-aside__card h2 {
+    font-size: 1.08rem;
+  }
+
+  .appointment-aside__card p {
+    color: var(--color-muted);
+    font-size: 0.86rem;
+    line-height: 1.6;
+  }
+
+  .appointment-aside__card ul {
+    display: grid;
+    gap: 0.5rem;
+    list-style: none;
+  }
+
+  .appointment-aside__card li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    color: var(--color-muted);
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+
+  .appointment-aside__card li :global(svg) {
+    margin-top: 0.18rem;
+    flex: 0 0 auto;
+    color: var(--color-accent);
+  }
+
+  .appointment-aside__card--accent {
+    background: var(--color-accent-050);
+    border-color: transparent;
+  }
+
+  .appointment-aside__note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 960px) {
+    .appointment-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

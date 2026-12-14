@@ -1,0 +1,13 @@
+{
+  "name": "Dr. Antonio López",
+  "slug": "dr-antonio-lopez",
+  "specialty": "medicos-de-imagenes",
+  "specialtyLabel": "Médicos de Imágenes",
+  "role": "",
+  "phone": "809-385-0451",
+  "extension": "263",
+  "schedule": "7:30 am / 12:00 m",
+  "photo": "/images/doctors/dr-antonio-lopez.jpg",
+  "featured": false,
+  "order": 37
+}

@@ -1,0 +1,581 @@
+---
+import Icon from '../ui/Icon.astro';
+import DatePicker from './DatePicker.astro';
+import site from '../../data/site.json';
+
+const { specialties = [], doctors = [] } = Astro.props;
+
+const steps = [
+  { number: '1', label: 'Especialidad' },
+  { number: '2', label: 'Tus datos' },
+  { number: '3', label: 'Confirmación' },
+];
+---
+
+<form
+  class="appointment-form"
+  data-appointment-form
+  data-whatsapp={site.whatsappPhone}
+  data-email={site.email}
+  novalidate
+>
+  <div class="appointment-form__progress" aria-label="Progreso de la solicitud">
+    {steps.map((step, index) => (
+      <div class:list={['appointment-step', index === 0 && 'is-active']} data-step-indicator>
+        <span class="appointment-step__number">{step.number}</span>
+        <span class="appointment-step__label">{step.label}</span>
+      </div>
+    ))}
+  </div>
+
+  <div data-appointment-body>
+    <section class="appointment-panel" data-step-panel="1">
+      <div class="appointment-panel__head">
+        <h2>¿Qué especialidad necesitas?</h2>
+        <p>Selecciona el área médica y, si lo deseas, un profesional en específico.</p>
+      </div>
+
+      <div class="appointment-panel__grid">
+        <div class="field">
+          <label for="appointment-specialty">Especialidad *</label>
+          <select class="select" id="appointment-specialty" name="especialidad" required data-appointment-specialty>
+            <option value="">Selecciona una especialidad</option>
+            {specialties.map((specialty) => (
+              <option value={specialty.slug}>{specialty.title}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="appointment-doctor">Médico</label>
+          <select class="select" id="appointment-doctor" name="medico" data-appointment-doctor>
+            <option value="">Me asignan uno</option>
+            {doctors.map((doctor) => (
+              <option value={doctor.slug} data-specialty={doctor.specialty}>
+                {doctor.name} — {doctor.specialtyLabel}
+              </option>
+            ))}
+          </select>
+          <span class="hint">Puedes dejar que el equipo te asigne al especialista disponible.</span>
+        </div>
+      </div>
+
+      <div class="appointment-panel__actions">
+        <button class="btn btn--primary" type="button" data-appointment-next>
+          Continuar
+          <Icon name="arrow-right" size={18} />
+        </button>
+      </div>
+    </section>
+
+    <section class="appointment-panel" data-step-panel="2" hidden>
+      <div class="appointment-panel__head">
+        <h2>Tus datos de contacto</h2>
+        <p>Usaremos esta información únicamente para coordinar tu cita.</p>
+      </div>
+
+      <div class="appointment-panel__grid">
+        <div class="field">
+          <label for="appointment-name">Nombre completo *</label>
+          <input class="input" id="appointment-name" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required />
+        </div>
+        <div class="field">
+          <label for="appointment-phone">Teléfono *</label>
+          <input class="input" id="appointment-phone" name="telefono" type="tel" autocomplete="tel" placeholder="809-000-0000" required />
+        </div>
+        <div class="field">
+          <label for="appointment-email">Correo electrónico</label>
+          <input class="input" id="appointment-email" name="email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" />
+        </div>
+        <div class="field">
+          <label for="appointment-date">Fecha preferida</label>
+          <DatePicker id="appointment-date" name="fecha" />
+        </div>
+        <div class="field">
+          <label for="appointment-time">Horario preferido</label>
+          <select class="select" id="appointment-time" name="horario">
+            <option value="Indiferente">Indiferente</option>
+            <option value="Mañana (7:30 am – 12:00 m)">Mañana (7:30 am – 12:00 m)</option>
+            <option value="Tarde (12:00 m – 4:00 pm)">Tarde (12:00 m – 4:00 pm)</option>
+          </select>
+        </div>
+        <div class="field appointment-panel__full">
+          <label for="appointment-reason">Motivo de la consulta</label>
+          <textarea class="textarea" id="appointment-reason" name="motivo" placeholder="Cuéntanos brevemente el motivo de tu visita (opcional)"></textarea>
+        </div>
+      </div>
+
+      <div class="appointment-panel__actions appointment-panel__actions--between">
+        <button class="btn btn--ghost" type="button" data-appointment-prev>
+          <Icon name="arrow-right" size={18} class="icon-back" />
+          Atrás
+        </button>
+        <button class="btn btn--primary" type="button" data-appointment-next>
+          Continuar
+          <Icon name="arrow-right" size={18} />
+        </button>
+      </div>
+    </section>
+
+    <section class="appointment-panel" data-step-panel="3" hidden>
+      <div class="appointment-panel__head">
+        <h2>Revisa y confirma</h2>
+        <p>Verifica que todo esté correcto antes de enviar tu solicitud.</p>
+      </div>
+
+      <div class="appointment-summary" data-appointment-summary></div>
+
+      <label class="checkbox">
+        <input type="checkbox" name="consent" required />
+        <span>Autorizo el uso de mis datos para gestionar esta solicitud de cita. He leído la <a href="/politica-de-privacidad/">política de privacidad</a>.</span>
+      </label>
+
+      <p class="form-note">
+        Esta es una solicitud de cita, no una reserva confirmada. El equipo del INDEN se comunicará contigo para confirmar disponibilidad.
+        No incluyas información clínica sensible.
+      </p>
+
+      <div class="appointment-panel__actions appointment-panel__actions--between">
+        <button class="btn btn--ghost" type="button" data-appointment-prev>
+          <Icon name="arrow-right" size={18} class="icon-back" />
+          Atrás
+        </button>
+        <button class="btn btn--accent" type="submit">
+          <Icon name="message-circle" size={18} />
+          Enviar solicitud por WhatsApp
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div class="appointment-success" data-appointment-success hidden aria-live="polite">
+    <span class="appointment-success__icon"><Icon name="check" size={28} /></span>
+    <h2>Solicitud preparada</h2>
+    <p data-appointment-success-text>Se abrió WhatsApp con el resumen de tu solicitud. Envíalo para que podamos contactarte.</p>
+    <div class="appointment-success__actions">
+      <a class="btn btn--primary" data-appointment-wa href={site.whatsappUrl} target="_blank" rel="noopener">
+        <Icon name="message-circle" size={18} />
+        Abrir WhatsApp
+      </a>
+      <button class="btn btn--ghost" type="button" data-appointment-reset>Hacer otra solicitud</button>
+    </div>
+    <p class="form-note">Si prefieres llamar, marca el <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a>.</p>
+  </div>
+</form>
+
+<style>
+  .appointment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .appointment-form__progress {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .appointment-step {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--color-border);
+    color: var(--color-soft);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .appointment-step__number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--color-surface-2);
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .appointment-step.is-active {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .appointment-step.is-active .appointment-step__number,
+  .appointment-step.is-complete .appointment-step__number {
+    background: var(--color-primary);
+    color: #fff;
+  }
+
+  .appointment-step.is-complete {
+    border-color: var(--color-accent);
+    color: var(--color-accent-600);
+  }
+
+  .appointment-step.is-complete .appointment-step__number {
+    background: var(--color-accent);
+  }
+
+  .appointment-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-top: 0.5rem;
+  }
+
+  .appointment-panel__head h2 {
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  }
+
+  .appointment-panel__head p {
+    margin-top: 0.35rem;
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+
+  .appointment-panel__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .appointment-panel__full {
+    grid-column: 1 / -1;
+  }
+
+  .appointment-panel__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+  }
+
+  .appointment-panel__actions--between {
+    justify-content: space-between;
+  }
+
+  .icon-back {
+    transform: rotate(180deg);
+  }
+
+  .appointment-summary {
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+  }
+
+  :global(.appointment-summary dl) {
+    display: grid;
+    gap: 0;
+    margin: 0;
+  }
+
+  :global(.appointment-summary div) {
+    display: grid;
+    grid-template-columns: minmax(130px, 0.42fr) minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.88rem;
+  }
+
+  :global(.appointment-summary div:first-child) {
+    padding-top: 0;
+  }
+
+  :global(.appointment-summary div:last-child) {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  :global(.appointment-summary dt) {
+    color: var(--color-muted);
+    font-weight: 500;
+  }
+
+  :global(.appointment-summary dd) {
+    margin: 0;
+    color: var(--color-text);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .appointment-success {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 1rem 0;
+  }
+
+  .appointment-success__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--color-success-050);
+    color: var(--color-success);
+  }
+
+  .appointment-success h2 {
+    font-size: 1.5rem;
+  }
+
+  .appointment-success p {
+    color: var(--color-muted);
+    font-size: 0.92rem;
+  }
+
+  .appointment-success__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  @media (max-width: 680px) {
+    .appointment-form__progress {
+      gap: 0.25rem;
+    }
+
+    .appointment-step {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+      font-size: 0.72rem;
+    }
+
+    .appointment-panel__grid {
+      grid-template-columns: 1fr;
+    }
+
+    :global(.appointment-summary div) {
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+    }
+
+    .appointment-panel__actions,
+    .appointment-panel__actions--between {
+      flex-direction: column-reverse;
+    }
+
+    .appointment-panel__actions .btn {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  // @ts-nocheck
+  document.querySelectorAll('[data-appointment-form]').forEach((form) => {
+    const panels = [...form.querySelectorAll('[data-step-panel]')];
+    const indicators = [...form.querySelectorAll('[data-step-indicator]')];
+    const body = form.querySelector('[data-appointment-body]');
+    const success = form.querySelector('[data-appointment-success]');
+    const summary = form.querySelector('[data-appointment-summary]');
+    const whatsapp = form.dataset.whatsapp || '';
+    const specialtySelect = form.querySelector('[data-appointment-specialty]');
+    const doctorSelect = form.querySelector('[data-appointment-doctor]');
+    const nextButtons = [...form.querySelectorAll('[data-appointment-next]')];
+    const prevButtons = [...form.querySelectorAll('[data-appointment-prev]')];
+    const resetButton = form.querySelector('[data-appointment-reset]');
+    const waButton = form.querySelector('[data-appointment-wa]');
+    const successText = form.querySelector('[data-appointment-success-text]');
+    let current = 1;
+
+    const showStep = (step) => {
+      current = step;
+      panels.forEach((panel, index) => {
+        panel.hidden = index !== step - 1;
+      });
+      indicators.forEach((indicator, index) => {
+        indicator.classList.toggle('is-active', index === step - 1);
+        indicator.classList.toggle('is-complete', index < step - 1);
+      });
+      if (step === 3) updateSummary();
+      const focusable = panels[step - 1]?.querySelector('input, select, textarea, button');
+      focusable?.focus({ preventScroll: true });
+    };
+
+    const validateStep = (step) => {
+      const panel = panels[step - 1];
+      if (!panel) return true;
+      const fields = [...panel.querySelectorAll('input, select, textarea')].filter((field) => field.required);
+      for (const field of fields) {
+        if (!field.checkValidity()) {
+          field.reportValidity();
+          return false;
+        }
+      }
+      return true;
+    };
+
+    const filterDoctors = () => {
+      const specialty = specialtySelect?.value || '';
+      [...(doctorSelect?.options || [])].forEach((option) => {
+        if (!option.value) return;
+        const matches = !specialty || option.dataset.specialty === specialty;
+        option.hidden = !matches;
+        option.disabled = !matches;
+      });
+      const selected = doctorSelect?.selectedOptions?.[0];
+      if (selected && selected.value && selected.disabled) {
+        doctorSelect.value = '';
+      }
+    };
+
+    const valueOf = (name) => {
+      const field = form.elements.namedItem(name);
+      return field ? String(field.value || '').trim() : '';
+    };
+
+    const selectedText = (select) => {
+      if (!select) return '';
+      return select.selectedOptions?.[0]?.textContent?.trim() || '';
+    };
+
+    const updateSummary = () => {
+      if (!summary) return;
+      const doctor = doctorSelect?.value ? selectedText(doctorSelect) : 'Me asignan uno';
+      const dateValue = valueOf('fecha');
+      let dateLabel = 'Por confirmar';
+      if (dateValue) {
+        const date = new Date(`${dateValue}T00:00:00`);
+        if (!Number.isNaN(date.getTime())) {
+          dateLabel = date.toLocaleDateString('es-DO', { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+      }
+
+      const rows = [
+        ['Especialidad', selectedText(specialtySelect) || 'Por definir'],
+        ['Médico', doctor],
+        ['Nombre', valueOf('nombre') || '—'],
+        ['Teléfono', valueOf('telefono') || '—'],
+        ['Correo', valueOf('email') || 'No indicado'],
+        ['Fecha preferida', dateLabel],
+        ['Horario', valueOf('horario') || 'Indiferente'],
+        ['Motivo', valueOf('motivo') || 'No indicado'],
+      ];
+
+      summary.innerHTML = '';
+      const dl = document.createElement('dl');
+      rows.forEach(([label, value]) => {
+        const row = document.createElement('div');
+        const dt = document.createElement('dt');
+        const dd = document.createElement('dd');
+        dt.textContent = label;
+        dd.textContent = value;
+        row.append(dt, dd);
+        dl.appendChild(row);
+      });
+      summary.appendChild(dl);
+    };
+
+    nextButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        if (!validateStep(current)) return;
+        if (current < 3) showStep(current + 1);
+      });
+    });
+
+    prevButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        if (current > 1) showStep(current - 1);
+      });
+    });
+
+    specialtySelect?.addEventListener('change', () => {
+      filterDoctors();
+      updateSummary();
+    });
+    doctorSelect?.addEventListener('change', updateSummary);
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!validateStep(3)) return;
+
+      const consent = form.querySelector('input[name="consent"]');
+      if (!consent?.checked) {
+        consent?.reportValidity();
+        return;
+      }
+
+      const rawDate = valueOf('fecha');
+      const prettyDate = rawDate
+        ? new Date(`${rawDate}T12:00:00`).toLocaleDateString('es-DO', { day: 'numeric', month: 'long', year: 'numeric' })
+        : '';
+
+      const text = [
+        'Hola, quiero solicitar una cita en el INDEN.',
+        '',
+        `Especialidad: ${selectedText(specialtySelect) || 'Por definir'}`,
+        `Médico: ${doctorSelect?.value ? selectedText(doctorSelect) : 'Me asignan uno'}`,
+        `Nombre: ${valueOf('nombre')}`,
+        `Teléfono: ${valueOf('telefono')}`,
+        valueOf('email') ? `Correo: ${valueOf('email')}` : '',
+        prettyDate ? `Fecha preferida: ${prettyDate}` : '',
+        `Horario preferido: ${valueOf('horario') || 'Indiferente'}`,
+        valueOf('motivo') ? `Motivo: ${valueOf('motivo')}` : '',
+        '',
+        'Enviado desde el formulario de citas de inden.do',
+      ].filter(Boolean).join('\n');
+
+      const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener');
+
+      if (waButton) waButton.setAttribute('href', url);
+      if (successText) {
+        successText.textContent = `Se abrió WhatsApp con el resumen de tu solicitud para ${selectedText(specialtySelect) || 'nuestro equipo'}. Envíalo para que podamos contactarte.`;
+      }
+      if (body) body.hidden = true;
+      if (success) {
+        success.hidden = false;
+        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+
+    resetButton?.addEventListener('click', () => {
+      form.reset();
+      if (body) body.hidden = false;
+      if (success) success.hidden = true;
+      filterDoctors();
+      showStep(1);
+    });
+
+    // Prefill desde la URL: /cita/?doctor=slug o /cita/?specialty=slug
+    const params = new URLSearchParams(window.location.search);
+    const doctorParam = params.get('doctor');
+    const specialtyParam = params.get('specialty');
+    if (specialtyParam && specialtySelect) {
+      specialtySelect.value = specialtyParam;
+      filterDoctors();
+    }
+    if (doctorParam && doctorSelect) {
+      const option = [...doctorSelect.options].find((item) => item.value === doctorParam);
+      if (option) {
+        if (specialtySelect && option.dataset.specialty) {
+          specialtySelect.value = option.dataset.specialty;
+          filterDoctors();
+        }
+        doctorSelect.value = doctorParam;
+      }
+    }
+
+    filterDoctors();
+    showStep(1);
+  });
+</script>

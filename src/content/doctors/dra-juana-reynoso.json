@@ -1,0 +1,13 @@
+{
+  "name": "Dra. Juana Reynoso",
+  "slug": "dra-juana-reynoso",
+  "specialty": "diabetologia-y-nutricion",
+  "specialtyLabel": "Diabetología – Nutrición",
+  "role": "",
+  "phone": "809-385-0451",
+  "extension": "109",
+  "schedule": "7:30 am / 12:00 m",
+  "photo": "/images/doctors/dra-juana-reynoso.jpg",
+  "featured": false,
+  "order": 5
+}

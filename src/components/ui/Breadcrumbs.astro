@@ -1,0 +1,49 @@
+---
+const { items = [], class: className } = Astro.props;
+---
+
+<nav class:list={['breadcrumbs', className]} aria-label="Ruta de navegación">
+  <ol>
+    <li><a href="/">Inicio</a></li>
+    {items.map((item) => (
+      <li>
+        {item.href ? <a href={item.href}>{item.label}</a> : <span aria-current="page">{item.label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+  }
+
+  .breadcrumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .breadcrumbs li + li::before {
+    content: "/";
+    color: var(--color-border-strong);
+  }
+
+  .breadcrumbs a {
+    color: var(--color-muted);
+  }
+
+  .breadcrumbs a:hover {
+    color: var(--color-primary);
+  }
+
+  .breadcrumbs span {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+</style>

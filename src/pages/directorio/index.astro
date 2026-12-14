@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import Section from '../../components/ui/Section.astro';
+import DirectoryExplorer from '../../components/sections/DirectoryExplorer.astro';
+import ContactCTA from '../../components/sections/ContactCTA.astro';
+import { getDoctors } from '../../lib/content';
+
+const doctors = await getDoctors();
+const specialties = [...new Map(
+  doctors.map((doctor) => [doctor.specialty, { slug: doctor.specialty, label: doctor.specialtyLabel }]),
+).values()];
+---
+
+<BaseLayout
+  title="Directorio médico"
+  description="Encuentra a tu especialista en el INDEN. Busca por nombre o filtra por especialidad y consulta horarios, extensiones y perfiles."
+>
+  <PageHero
+    eyebrow="Directorio médico"
+    title="Encuentra a tu especialista"
+    description="Busca por nombre o filtra por especialidad. Consulta horarios, extensiones y solicita una cita con el profesional que necesitas."
+    image="/images/why-us.jpg"
+    imageAlt="Médicos del INDEN"
+    breadcrumbs={[{ label: 'Directorio médico' }]}
+  />
+
+  <Section>
+    <DirectoryExplorer doctors={doctors} specialties={specialties} />
+  </Section>
+
+  <ContactCTA />
+</BaseLayout>

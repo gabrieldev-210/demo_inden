@@ -1,0 +1,18 @@
+---
+import NewsCard from '../cards/NewsCard.astro';
+
+const { items = [], class: className } = Astro.props;
+---
+
+<div class:list={['grid grid--3', className]}>
+  {items.map((item) => (
+    <NewsCard
+      title={item.title}
+      slug={item.slug}
+      category={item.category}
+      excerpt={item.excerpt}
+      cover={item.cover}
+      date={item.date}
+    />
+  ))}
+</div>

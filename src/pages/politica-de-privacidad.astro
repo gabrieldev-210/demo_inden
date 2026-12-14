@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Section from '../components/ui/Section.astro';
+import site from '../data/site.json';
+---
+
+<BaseLayout
+  title="Política de privacidad"
+  description="Política de privacidad del INDEN: tratamiento, protección y derechos sobre los datos personales."
+>
+  <PageHero
+    eyebrow="Legal"
+    title="Política de privacidad"
+    description="Conoce cómo tratamos y protegemos los datos personales que nos facilitas."
+    breadcrumbs={[{ label: 'Política de privacidad' }]}
+    compact
+  />
+
+  <Section>
+    <div class="container container--narrow prose">
+      <p>
+        Esta página web entiende la importancia de la protección de los datos personales que nos facilitan.
+        Para ello se adoptan las medidas de índole técnica y organizativa necesarias para garantizar la seguridad
+        de los datos de carácter personal y evitar su alteración, pérdida, tratamiento o acceso no autorizado.
+      </p>
+      <p>
+        Los datos personales solo podrán obtenerse para su tratamiento cuando sean adecuados, pertinentes y no excesivos
+        en relación con el ámbito y las finalidades determinadas, explícitas y legítimas para las que se hayan obtenido.
+        Serán cancelados cuando hayan dejado de ser necesarios o pertinentes para dicha finalidad, o cuando lo solicite
+        el titular en el ejercicio de su derecho de cancelación.
+      </p>
+
+      <h2>Derechos del usuario</h2>
+      <p>
+        Puedes ejercitar tus derechos de acceso, rectificación y eliminación de los datos personales almacenados
+        mediante el envío de un correo electrónico con firma digital reconocida a
+        <a href={`mailto:${site.privacyEmail}`}>{site.privacyEmail}</a>.
+      </p>
+
+      <h2>Formularios</h2>
+      <p>
+        Los campos marcados como obligatorios en los formularios habilitados en esta página web son de cumplimentación
+        obligatoria. Si no completas alguno de ellos, no podrás continuar con el envío.
+      </p>
+      <p>
+        La información enviada a través de los formularios se utiliza únicamente para responder a tu solicitud.
+        Por seguridad, no incluyas información clínica sensible en los formularios generales.
+      </p>
+
+      <h2>Comunicaciones por WhatsApp</h2>
+      <p>
+        Al utilizar los enlaces de WhatsApp, la conversación se gestiona a través de WhatsApp y queda sujeta a las
+        políticas de privacidad de dicho servicio. Te recomendamos no compartir información clínica sensible por
+        canales no seguros.
+      </p>
+
+      <h2>Contacto</h2>
+      <p>
+        Para cualquier consulta sobre esta política puedes escribir a <a href={`mailto:${site.email}`}>{site.email}</a>
+        o a <a href={`mailto:${site.privacyEmail}`}>{site.privacyEmail}</a>.
+      </p>
+    </div>
+  </Section>
+</BaseLayout>

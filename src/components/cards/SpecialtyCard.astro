@@ -1,0 +1,67 @@
+---
+import Icon from '../ui/Icon.astro';
+
+const { title, slug, summary, icon = 'stethoscope' } = Astro.props;
+---
+
+<article class="card card--hover specialty-card">
+  <div class="card__body">
+    <div class="specialty-card__top">
+      <span class="icon-badge"><Icon name={icon} size={24} /></span>
+      <span class="specialty-card__arrow"><Icon name="arrow-up-right" size={18} /></span>
+    </div>
+    <h3 class="card__title"><a href={`/especialidades/${slug}/`}>{title}</a></h3>
+    <p class="card__text">{summary}</p>
+    <span class="specialty-card__link">Ver especialidad <Icon name="arrow-right" size={16} /></span>
+  </div>
+</article>
+
+<style>
+  .specialty-card .card__body {
+    min-height: 230px;
+  }
+
+  .specialty-card__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+
+  .specialty-card__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--color-primary-050);
+    color: var(--color-primary);
+    opacity: 0;
+    transform: translate(-4px, 4px);
+    transition: opacity var(--transition), transform var(--transition);
+  }
+
+  .specialty-card:hover .specialty-card__arrow {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  .specialty-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    color: var(--color-accent-600);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .specialty-card .card__text {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+</style>

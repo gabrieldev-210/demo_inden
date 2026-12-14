@@ -1,0 +1,106 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import Button from '../../components/ui/Button.astro';
+import ServiceGrid from '../../components/sections/ServiceGrid.astro';
+import ContactAside from '../../components/sections/ContactAside.astro';
+import ContactCTA from '../../components/sections/ContactCTA.astro';
+import { getServices } from '../../lib/content';
+import site from '../../data/site.json';
+
+export async function getStaticPaths() {
+  const services = await getServices();
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const { Content } = await render(service.entry);
+const allServices = await getServices();
+const otherServices = allServices.filter((item) => item.slug !== service.slug).slice(0, 3);
+const isEducation = service.slug === 'residencias-medicas';
+const asideTitle = isEducation ? '¿Quieres información sobre formación?' : `¿Necesitas ${service.title.toLowerCase()}?`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalWebPage',
+  name: service.title,
+  description: service.summary,
+  url: `${site.url}/servicios/${service.slug}/`,
+  about: { '@type': 'MedicalProcedure', name: service.title },
+  isPartOf: { '@type': 'WebSite', name: 'INDEN', url: site.url },
+};
+---
+
+<BaseLayout title={service.title} description={service.summary} image={service.image} schema={schema}>
+  <PageHero
+    eyebrow="Servicio"
+    title={service.title}
+    description={service.summary}
+    image={service.image}
+    imageAlt={service.title}
+    breadcrumbs={[
+      { label: 'Servicios', href: '/servicios/' },
+      { label: service.title },
+    ]}
+  >
+    <div class="cluster" style="margin-top: .6rem;">
+      {isEducation ? (
+        <Button href="/contacto/" icon="mail">Solicitar información</Button>
+      ) : (
+        <Button href="/cita/" icon="calendar">Solicitar cita</Button>
+      )}
+      <Button href={isEducation ? '/educacion/' : '/contacto/'} variant="ghost" icon={isEducation ? 'graduation-cap' : 'mail'}>
+        {isEducation ? 'Ver educación' : 'Consultar'}
+      </Button>
+    </div>
+  </PageHero>
+
+  <Section>
+    <div class="detail-layout">
+      <div class="prose">
+        <h2>Sobre el servicio</h2>
+        <Content />
+      </div>
+      <ContactAside
+        title={asideTitle}
+        ctaLabel={isEducation ? 'Solicitar información' : 'Solicitar cita'}
+        ctaHref={isEducation ? '/contacto/' : undefined}
+      />
+    </div>
+  </Section>
+
+  {otherServices.length > 0 && (
+    <Section tone="surface">
+      <SectionHeading
+        eyebrow="También te puede interesar"
+        title="Otros servicios del INDEN"
+        link="/servicios/"
+        linkLabel="Ver todos"
+      />
+      <ServiceGrid items={otherServices} />
+    </Section>
+  )}
+
+  <ContactCTA />
+</BaseLayout>
+
+<style>
+  .detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.75fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .detail-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

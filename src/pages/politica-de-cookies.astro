@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Section from '../components/ui/Section.astro';
+import site from '../data/site.json';
+---
+
+<BaseLayout
+  title="Política de cookies"
+  description="Política de cookies del INDEN: qué son, qué tipos utilizamos y cómo puedes gestionarlas."
+>
+  <PageHero
+    eyebrow="Legal"
+    title="Política de cookies"
+    description="Información sobre las cookies que utiliza este sitio y cómo puedes gestionarlas."
+    breadcrumbs={[{ label: 'Política de cookies' }]}
+    compact
+  />
+
+  <Section>
+    <div class="container container--narrow prose">
+      <p>
+        Una cookie es un archivo que se descarga en tu computadora al acceder a determinadas páginas web.
+        Las cookies permiten almacenar y recuperar información sobre los hábitos de navegación de un usuario
+        o de su equipo y, dependiendo de la información que contengan, pueden utilizarse para reconocer al usuario.
+      </p>
+      <p>
+        La mayoría de los navegadores aceptan las cookies como estándar y permiten o impiden en sus ajustes
+        de seguridad las cookies temporales o memorizadas.
+      </p>
+
+      <h2>¿Qué tipos de cookies utiliza esta página web?</h2>
+      <ul>
+        <li><strong>Cookies técnicas:</strong> permiten la navegación y el uso de las diferentes opciones o servicios del sitio.</li>
+        <li><strong>Cookies de personalización:</strong> permiten acceder al servicio con características predefinidas, como el idioma o el tipo de navegador.</li>
+        <li><strong>Cookies de análisis:</strong> permiten cuantificar el número de usuarios y analizar la utilización del sitio para mejorar la oferta de servicios.</li>
+        <li><strong>Cookies publicitarias:</strong> permiten gestionar los espacios publicitarios y adecuar el contenido del anuncio al servicio solicitado.</li>
+        <li><strong>Cookies de publicidad comportamental:</strong> almacenan información sobre el comportamiento de los usuarios para desarrollar un perfil específico.</li>
+        <li><strong>Cookies de terceros:</strong> servicios de terceros que recopilan información con fines estadísticos, de uso del sitio y de prestación de otros servicios.</li>
+      </ul>
+
+      <h2>Servicios de terceros</h2>
+      <p>
+        Este sitio puede utilizar Google Analytics para medir el uso de la página y Google reCAPTCHA para proteger
+        los formularios. Estos servicios pueden establecer cookies propias. Consulta sus políticas de privacidad
+        para obtener más información.
+      </p>
+
+      <h2>Cómo gestionar las cookies</h2>
+      <p>
+        Puedes permitir, bloquear o eliminar las cookies instaladas en tu equipo mediante la configuración de tu navegador:
+      </p>
+      <ul>
+        <li><a href="https://support.google.com/chrome/answer/95647?hl=es" target="_blank" rel="noopener">Google Chrome</a></li>
+        <li><a href="https://support.mozilla.org/es/kb/cookies-informacion-que-los-sitios-web-guardan-en-" target="_blank" rel="noopener">Mozilla Firefox</a></li>
+        <li><a href="https://support.apple.com/es-es/HT201265?locale=es_ES" target="_blank" rel="noopener">Safari</a></li>
+        <li><a href="https://support.microsoft.com/es-es/microsoft-edge" target="_blank" rel="noopener">Microsoft Edge</a></li>
+      </ul>
+
+      <h2>Contacto</h2>
+      <p>
+        Si tienes preguntas sobre esta política, escríbenos a <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+    </div>
+  </Section>
+</BaseLayout>

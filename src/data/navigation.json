@@ -1,0 +1,49 @@
+{
+  "main": [
+    { "label": "Inicio", "href": "/" },
+    {
+      "label": "Nosotros",
+      "href": "/nosotros/",
+      "children": [
+        { "label": "Quiénes somos", "href": "/nosotros/" },
+        { "label": "Historia", "href": "/nosotros/historia/" },
+        { "label": "Misión, visión y valores", "href": "/nosotros/mision-vision-y-valores/" },
+        { "label": "INDEN II", "href": "/inden-ii/" }
+      ]
+    },
+    { "label": "Especialidades", "href": "/especialidades/" },
+    { "label": "Servicios", "href": "/servicios/" },
+    { "label": "Directorio médico", "href": "/directorio/" },
+    {
+      "label": "Formación",
+      "href": "/educacion/",
+      "children": [
+        { "label": "Educación y postgrados", "href": "/educacion/" },
+        { "label": "Investigación", "href": "/investigacion/" }
+      ]
+    },
+    { "label": "Noticias", "href": "/noticias/" },
+    { "label": "Contacto", "href": "/contacto/" }
+  ],
+  "cta": { "label": "Solicitar cita", "href": "/cita/" },
+  "footer": {
+    "atencion": [
+      { "label": "Especialidades", "href": "/especialidades/" },
+      { "label": "Servicios", "href": "/servicios/" },
+      { "label": "Directorio médico", "href": "/directorio/" },
+      { "label": "Solicitar cita", "href": "/cita/" }
+    ],
+    "institucion": [
+      { "label": "Quiénes somos", "href": "/nosotros/" },
+      { "label": "Historia", "href": "/nosotros/historia/" },
+      { "label": "Misión, visión y valores", "href": "/nosotros/mision-vision-y-valores/" },
+      { "label": "INDEN II", "href": "/inden-ii/" },
+      { "label": "Educación", "href": "/educacion/" },
+      { "label": "Investigación", "href": "/investigacion/" }
+    ],
+    "legal": [
+      { "label": "Política de privacidad", "href": "/politica-de-privacidad/" },
+      { "label": "Política de cookies", "href": "/politica-de-cookies/" }
+    ]
+  }
+}

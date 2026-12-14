@@ -1,0 +1,52 @@
+---
+import Icon from '../ui/Icon.astro';
+
+const { title, slug, summary, image, icon = 'stethoscope' } = Astro.props;
+---
+
+<article class="card card--hover service-card">
+  <div class="card__media">
+    <img src={image} alt={title} loading="lazy" />
+    <span class="service-card__icon"><Icon name={icon} size={20} /></span>
+  </div>
+  <div class="card__body">
+    <h3 class="card__title"><a href={`/servicios/${slug}/`}>{title}</a></h3>
+    <p class="card__text">{summary}</p>
+    <span class="service-card__link">Conocer el servicio <Icon name="arrow-right" size={16} /></span>
+  </div>
+</article>
+
+<style>
+  .service-card__icon {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .service-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    color: var(--color-accent-600);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .service-card .card__text {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+</style>

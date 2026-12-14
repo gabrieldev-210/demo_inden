@@ -1,0 +1,26 @@
+---
+const {
+  id,
+  tone = 'default',
+  padding = 'default',
+  container = true,
+  class: className,
+} = Astro.props;
+
+const classes = [
+  'section',
+  tone === 'surface' ? 'section--surface' : '',
+  tone === 'soft' ? 'section--soft' : '',
+  tone === 'primary' ? 'section--primary' : '',
+  padding === 'tight' ? 'section--tight' : '',
+  className,
+].filter(Boolean).join(' ');
+---
+
+<section id={id} class={classes}>
+  {container ? (
+    <div class="container"><slot /></div>
+  ) : (
+    <slot />
+  )}
+</section>

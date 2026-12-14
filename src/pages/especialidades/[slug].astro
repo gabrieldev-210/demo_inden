@@ -1,0 +1,92 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import Button from '../../components/ui/Button.astro';
+import DoctorGrid from '../../components/sections/DoctorGrid.astro';
+import ContactAside from '../../components/sections/ContactAside.astro';
+import ContactCTA from '../../components/sections/ContactCTA.astro';
+import { getSpecialties, getSpecialtyDoctors } from '../../lib/content';
+import site from '../../data/site.json';
+
+export async function getStaticPaths() {
+  const specialties = await getSpecialties();
+  return specialties.map((specialty) => ({
+    params: { slug: specialty.slug },
+    props: { specialty },
+  }));
+}
+
+const { specialty } = Astro.props;
+const doctors = await getSpecialtyDoctors(specialty.slug);
+const { Content } = await render(specialty.entry);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalWebPage',
+  name: specialty.title,
+  description: specialty.summary,
+  url: `${site.url}/especialidades/${specialty.slug}/`,
+  about: { '@type': 'MedicalSpecialty', name: specialty.title },
+  isPartOf: { '@type': 'WebSite', name: 'INDEN', url: site.url },
+};
+---
+
+<BaseLayout title={specialty.title} description={specialty.summary} image={specialty.image} schema={schema}>
+  <PageHero
+    eyebrow="Especialidad"
+    title={specialty.title}
+    description={specialty.summary}
+    image={specialty.image}
+    imageAlt={specialty.title}
+    breadcrumbs={[
+      { label: 'Especialidades', href: '/especialidades/' },
+      { label: specialty.title },
+    ]}
+  >
+    <div class="cluster" style="margin-top: .6rem;">
+      <Button href={`/cita/?specialty=${specialty.slug}`} icon="calendar">Solicitar cita</Button>
+      {doctors.length > 0 && <Button href="#especialistas" variant="ghost" icon="users">Ver especialistas</Button>}
+    </div>
+  </PageHero>
+
+  <Section>
+    <div class="detail-layout">
+      <div class="prose">
+        <h2>Sobre {specialty.title}</h2>
+        <Content />
+      </div>
+      <ContactAside specialty={specialty.slug} />
+    </div>
+  </Section>
+
+  {doctors.length > 0 && (
+    <Section tone="surface" id="especialistas">
+      <SectionHeading
+        eyebrow="Equipo"
+        title={`Especialistas en ${specialty.title}`}
+        description="Profesionales que forman parte del equipo del INDEN en esta área."
+      />
+      <DoctorGrid items={doctors} />
+    </Section>
+  )}
+
+  <ContactCTA />
+</BaseLayout>
+
+<style>
+  .detail-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.75fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .detail-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

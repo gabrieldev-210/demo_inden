@@ -1,0 +1,13 @@
+{
+  "name": "Dr. Diógenes Ledesma",
+  "slug": "dr-diogenes-ledesma",
+  "specialty": "nefrologia",
+  "specialtyLabel": "Nefrología",
+  "role": "",
+  "phone": "809-385-0451",
+  "extension": "341",
+  "schedule": "7:30 am / 12:00 m",
+  "photo": "/images/doctors/dr-diogenes-ledesma.jpg",
+  "featured": false,
+  "order": 24
+}

@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+
+const {
+  eyebrow,
+  title,
+  description,
+  align = 'left',
+  link,
+  linkLabel = 'Ver todo',
+  class: className,
+} = Astro.props;
+---
+
+<div class:list={['section-head', align === 'center' && 'section-head--center', className]}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h2>{title}</h2>
+  {description && <p class="lead">{description}</p>}
+  {link && (
+    <div class="section-head__actions">
+      <a class="link-arrow" href={link}>
+        {linkLabel}
+        <Icon name="arrow-right" size={17} />
+      </a>
+    </div>
+  )}
+</div>

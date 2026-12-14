@@ -1,0 +1,19 @@
+---
+import DoctorCard from '../cards/DoctorCard.astro';
+
+const { items = [], class: className } = Astro.props;
+---
+
+<div class:list={['grid grid--4', className]}>
+  {items.map((doctor) => (
+    <DoctorCard
+      name={doctor.name}
+      slug={doctor.slug}
+      specialtyLabel={doctor.specialtyLabel}
+      role={doctor.role}
+      schedule={doctor.schedule}
+      extension={doctor.extension}
+      photo={doctor.photo}
+    />
+  ))}
+</div>

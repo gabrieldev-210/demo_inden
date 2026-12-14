@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import Section from '../../components/ui/Section.astro';
+import NewsExplorer from '../../components/sections/NewsExplorer.astro';
+import ContactCTA from '../../components/sections/ContactCTA.astro';
+import { getNews } from '../../lib/content';
+
+const news = await getNews();
+---
+
+<BaseLayout
+  title="Noticias"
+  description="Noticias, jornadas, campañas y novedades del INDEN. Conoce la actividad institucional y comunitaria del hospital."
+>
+  <PageHero
+    eyebrow="Actualidad"
+    title="Noticias y actividad institucional"
+    description="Jornadas, campañas, reconocimientos, formación y novedades del INDEN."
+    image="/images/contact-hero.jpg"
+    imageAlt="Noticias del INDEN"
+    breadcrumbs={[{ label: 'Noticias' }]}
+  />
+
+  <Section>
+    <NewsExplorer items={news} />
+  </Section>
+
+  <ContactCTA />
+</BaseLayout>

@@ -1,0 +1,13 @@
+{
+  "name": "Dr. Edgar Cadena",
+  "slug": "dr-edgar-cadena",
+  "specialty": "cardiologia-y-medicina-interna",
+  "specialtyLabel": "Cardiología",
+  "role": "",
+  "phone": "809-385-0451",
+  "extension": "341",
+  "schedule": "8:00 am / 12:00 m",
+  "photo": "/images/doctors/dr-edgar-cadena.jpg",
+  "featured": false,
+  "order": 44
+}

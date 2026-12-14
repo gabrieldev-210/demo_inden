@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import Section from '../../components/ui/Section.astro';
+import SpecialtyExplorer from '../../components/sections/SpecialtyExplorer.astro';
+import ContactCTA from '../../components/sections/ContactCTA.astro';
+import { getSpecialties } from '../../lib/content';
+
+const specialties = await getSpecialties();
+---
+
+<BaseLayout
+  title="Especialidades"
+  description="Conoce las 25 especialidades médicas del INDEN: diabetología, oftalmología, nefrología, cardiología, pediatría, pie diabético y más."
+>
+  <PageHero
+    eyebrow="Atención médica"
+    title="Especialidades para cada necesidad"
+    description="Un equipo multidisciplinario que integra prevención, diagnóstico y tratamiento para cuidar tu salud de forma integral."
+    image="/images/specialties-hero.jpg"
+    imageAlt="Especialistas del INDEN"
+    breadcrumbs={[{ label: 'Especialidades' }]}
+  />
+
+  <Section>
+    <SpecialtyExplorer specialties={specialties} />
+  </Section>
+
+  <ContactCTA />
+</BaseLayout>

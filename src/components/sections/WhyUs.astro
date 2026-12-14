@@ -1,0 +1,170 @@
+---
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+
+const {
+  eyebrow = 'Por qué elegir INDEN',
+  title = 'Un equipo que acompaña cada etapa de tu salud',
+  description = 'No solo tratamos la diabetes: integramos prevención, diagnóstico, educación y apoyo emocional para mejorar tu calidad de vida.',
+  image = '/images/consultation.jpg',
+  imageAlt = 'Especialista del INDEN en consulta con una paciente',
+  features = [
+    { icon: 'users', title: 'Atención multidisciplinaria', text: 'Medicina, nutrición, psicología, oftalmología y más en un solo lugar.' },
+    { icon: 'microscope', title: 'Tecnología y diagnóstico', text: 'Laboratorio, imágenes y equipos de última generación.' },
+    { icon: 'graduation-cap', title: 'Educación del paciente', text: 'Programas para aprender a vivir y convivir con la diabetes.' },
+    { icon: 'heart-handshake', title: 'Trato humano y cercano', text: 'Acompañamos a pacientes y familias con calidez y respeto.' },
+  ],
+} = Astro.props;
+---
+
+<section class="section">
+  <div class="container why-us">
+    <div class="why-us__media">
+      <img src={image} alt={imageAlt} loading="lazy" />
+      <div class="why-us__badge">
+        <span class="icon-badge icon-badge--accent"><Icon name="award" size={22} /></span>
+        <div>
+          <strong>Hospital Escuela</strong>
+          <span>Avalado por UNIBE, MSP y MESCYT</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-us__content">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
+      <p class="lead">{description}</p>
+
+      <ul class="why-us__features">
+        {features.map((feature) => (
+          <li>
+            <span class="icon-badge"><Icon name={feature.icon} size={22} /></span>
+            <div>
+              <strong>{feature.title}</strong>
+              <p>{feature.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="why-us__actions">
+        <Button href="/nosotros/" variant="primary" icon="arrow-right">Conoce el INDEN</Button>
+        <Button href="/cita/" variant="ghost" icon="calendar">Solicitar cita</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .why-us {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  .why-us__media {
+    position: relative;
+    padding: 0.5rem 0.5rem 2.5rem 0.5rem;
+  }
+
+  .why-us__media > img {
+    width: 100%;
+    aspect-ratio: 4 / 4.4;
+    border-radius: 30px;
+    object-fit: cover;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .why-us__badge {
+    position: absolute;
+    right: -0.25rem;
+    bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: 300px;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: var(--shadow-md);
+  }
+
+  .why-us__badge strong {
+    display: block;
+    color: var(--color-primary);
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+  }
+
+  .why-us__badge span:last-child {
+    display: block;
+    color: var(--color-muted);
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+
+  .why-us__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .why-us__features {
+    display: grid;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    list-style: none;
+  }
+
+  .why-us__features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .why-us__features strong {
+    display: block;
+    color: var(--color-primary);
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+  }
+
+  .why-us__features p {
+    margin-top: 0.1rem;
+    color: var(--color-muted);
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .why-us__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  @media (max-width: 940px) {
+    .why-us {
+      grid-template-columns: 1fr;
+    }
+
+    .why-us__media {
+      max-width: 520px;
+      margin-inline: auto;
+    }
+
+    .why-us__media > img {
+      aspect-ratio: 4 / 3.2;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .why-us__badge {
+      right: 0.25rem;
+      left: 0.25rem;
+      max-width: none;
+    }
+  }
+</style>

@@ -1,0 +1,139 @@
+---
+import SpecialtyCard from '../cards/SpecialtyCard.astro';
+import Icon from '../ui/Icon.astro';
+
+const { specialties = [] } = Astro.props;
+---
+
+<div class="specialty-explorer" data-specialty-explorer>
+  <h2 class="sr-only">Listado de especialidades</h2>
+  <div class="specialty-explorer__toolbar">
+    <label class="specialty-explorer__search">
+      <Icon name="search" size={19} />
+      <span class="sr-only">Buscar especialidad</span>
+      <input type="search" placeholder="Buscar una especialidad…" data-specialty-search />
+    </label>
+    <p class="specialty-explorer__count" data-specialty-count>{specialties.length} especialidades</p>
+  </div>
+
+  <div class="grid grid--3" data-specialty-grid>
+    {specialties.map((specialty) => (
+      <div
+        data-specialty-item
+        data-name={`${specialty.title} ${specialty.summary}`}
+      >
+        <SpecialtyCard
+          title={specialty.title}
+          slug={specialty.slug}
+          summary={specialty.summary}
+          icon={specialty.icon}
+        />
+      </div>
+    ))}
+  </div>
+
+  <div class="specialty-explorer__empty" data-specialty-empty hidden>
+    <Icon name="search" size={26} />
+    <p>No encontramos esa especialidad.</p>
+    <span>Prueba con otro término o consulta el directorio médico.</span>
+  </div>
+</div>
+
+<style>
+  .specialty-explorer__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .specialty-explorer__search {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: min(100%, 440px);
+    min-height: 50px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: #fff;
+  }
+
+  .specialty-explorer__search :global(svg) {
+    color: var(--color-soft);
+  }
+
+  .specialty-explorer__search input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+  }
+
+  .specialty-explorer__count {
+    color: var(--color-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .specialty-explorer__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 3rem 1rem;
+    color: var(--color-muted);
+    text-align: center;
+  }
+
+  .specialty-explorer__empty p {
+    color: var(--color-primary);
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  .specialty-explorer__empty span {
+    font-size: 0.86rem;
+  }
+
+  @media (max-width: 620px) {
+    .specialty-explorer__toolbar {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .specialty-explorer__search {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  // @ts-nocheck
+  document.querySelectorAll('[data-specialty-explorer]').forEach((root) => {
+    const search = root.querySelector('[data-specialty-search]');
+    const items = [...root.querySelectorAll('[data-specialty-item]')];
+    const count = root.querySelector('[data-specialty-count]');
+    const empty = root.querySelector('[data-specialty-empty]');
+
+    const normalize = (value = '') =>
+      value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+    const apply = () => {
+      const query = normalize(search?.value || '');
+      let visible = 0;
+      items.forEach((item) => {
+        const show = !query || normalize(item.dataset.name).includes(query);
+        item.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (count) count.textContent = `${visible} ${visible === 1 ? 'especialidad' : 'especialidades'}`;
+      if (empty) empty.hidden = visible !== 0;
+    };
+
+    search?.addEventListener('input', apply);
+    apply();
+  });
+</script>

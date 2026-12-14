@@ -1,0 +1,35 @@
+{
+  "name": "INDEN",
+  "legalName": "Instituto Nacional de Diabetes, Endocrinología y Nutrición",
+  "hospitalName": "Hospital Escuela Dr. Jorge Abraham Hazoury Bahlés",
+  "tagline": "Más de 50 años cuidando y educando",
+  "description": "Hospital especializado en diabetes, endocrinología y nutrición. Atención integral, formación médica e investigación al servicio de la población dominicana.",
+  "url": "https://gabrieldev-210.github.io/demo_inden",
+  "phone": "809-385-0451",
+  "phoneAlt": "809-384-0451",
+  "emergencyPhone": "829-638-6607",
+  "whatsappPhone": "18093850451",
+  "whatsappDisplay": "809-385-0451",
+  "whatsappUrl": "https://wa.me/message/PENSRQD3DBA3L1",
+  "email": "info@inden.do",
+  "communicationsEmail": "comunicaciones@inden.do",
+  "privacyEmail": "a.ibrahim@inden.do",
+  "address": "Paso del Yaque, Los Ríos",
+  "city": "Santo Domingo",
+  "country": "República Dominicana",
+  "coordinates": {
+    "lat": 18.4921478,
+    "lng": -69.9650839
+  },
+  "mapUrl": "https://maps.app.goo.gl/7EpxvKWL2BW7Lxpj6",
+  "mapEmbed": "https://maps.google.com/maps?q=18.4921478,-69.9650839&z=17&output=embed",
+  "hours": "Lunes a viernes, 7:30 am – 4:00 pm",
+  "logo": "/images/logo.jpg",
+  "ogImage": "/images/og-default.jpg",
+  "social": {
+    "facebook": "https://web.facebook.com/diabetesinden",
+    "instagram": "https://www.instagram.com/diabetesinden/",
+    "x": "https://x.com/diabetesinden",
+    "linkedin": "https://www.linkedin.com/company/3666072/"
+  }
+}

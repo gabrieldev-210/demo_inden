@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Button from '../../components/ui/Button.astro';
+import ContactCTA from '../../components/sections/ContactCTA.astro';
+
+const values = [
+  { icon: 'heart-handshake', title: 'Servicio', text: 'Ponemos las necesidades del paciente en el centro de cada decisión.' },
+  { icon: 'award', title: 'Calidad', text: 'Buscamos la excelencia en la atención, la docencia y la investigación.' },
+  { icon: 'shield-check', title: 'Ética', text: 'Actuamos con integridad, transparencia y respeto por la dignidad humana.' },
+  { icon: 'check', title: 'Responsabilidad', text: 'Cumplimos nuestros compromisos con pacientes, familias y comunidad.' },
+  { icon: 'heart-pulse', title: 'Humanización', text: 'Cuidamos con calidez, empatía y acompañamiento cercano.' },
+  { icon: 'graduation-cap', title: 'Multiplicar conocimientos', text: 'Formamos profesionales que transforman la salud de nuestro país.' },
+  { icon: 'building', title: 'Expansión', text: 'Acercamos nuestros servicios a más comunidades y regiones.' },
+];
+---
+
+<BaseLayout
+  title="Misión, visión y valores"
+  description="Conoce la misión, visión y valores del INDEN, el principal centro de diabetes, endocrinología y nutrición de República Dominicana."
+>
+  <PageHero
+    eyebrow="Nuestro propósito"
+    title="Misión, visión y valores"
+    description="Lo que nos define y orienta cada día: cuidar la salud, formar profesionales y servir a la comunidad."
+    image="/images/mission.jpg"
+    imageAlt="Misión y valores del INDEN"
+    breadcrumbs={[{ label: 'Nosotros', href: '/nosotros/' }, { label: 'Misión, visión y valores' }]}
+  />
+
+  <Section>
+    <div class="grid grid--2">
+      <article class="card principle">
+        <div class="card__body">
+          <span class="icon-badge"><Icon name="heart-handshake" size={26} /></span>
+          <h2>Misión</h2>
+          <p>
+            Proporcionar servicios de salud de alta calidad en todas las especialidades, con los equipos adecuados,
+            medicamentos y facilidades, así como la prevención educativa de las complicaciones para los pacientes
+            que viven con diabetes y para todo aquel que lo solicite, sobre todo para aquellos de escasos recursos
+            económicos que son la razón primaria de este centro.
+          </p>
+        </div>
+      </article>
+
+      <article class="card principle principle--accent">
+        <div class="card__body">
+          <span class="icon-badge icon-badge--accent"><Icon name="eye" size={26} /></span>
+          <h2>Visión</h2>
+          <p>
+            Ser el centro de salud modelo más grande y de mayor influencia para la educación, prevención y tratamiento
+            de la diabetes y las enfermedades endocrinológicas; así como la formación de recursos humanos médicos
+            y paramédicos de alta calidad, tanto para nuestro país como para los demás países de Latinoamérica.
+          </p>
+        </div>
+      </article>
+    </div>
+  </Section>
+
+  <Section tone="soft">
+    <SectionHeading
+      eyebrow="Valores"
+      title="Lo que guía nuestro trabajo"
+      description="Siete principios que sostienen nuestra cultura institucional."
+      align="center"
+    />
+    <div class="grid grid--3 values">
+      {values.map((value, index) => (
+        <article class="card value-card">
+          <div class="card__body">
+            <span class="value-card__number">{String(index + 1).padStart(2, '0')}</span>
+            <span class="icon-badge"><Icon name={value.icon} size={22} /></span>
+            <h3>{value.title}</h3>
+            <p>{value.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section>
+    <div class="commitment">
+      <div>
+        <p class="eyebrow">Nuestro compromiso</p>
+        <h2>Tu salud es nuestra prioridad</h2>
+        <p class="lead">
+          Acompañamos tu camino hacia una vida más saludable y plena, con atención médica de excelencia,
+          educación y apoyo humano.
+        </p>
+      </div>
+      <div class="cluster">
+        <Button href="/cita/" icon="calendar">Solicitar cita</Button>
+        <Button href="/nosotros/" variant="ghost" icon="arrow-right">Conoce el INDEN</Button>
+      </div>
+    </div>
+  </Section>
+
+  <ContactCTA />
+</BaseLayout>
+
+<style>
+  .principle .card__body {
+    gap: 0.9rem;
+    padding: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .principle h2 {
+    font-size: 1.6rem;
+  }
+
+  .principle p {
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .principle--accent {
+    background: var(--color-accent-050);
+    border-color: transparent;
+  }
+
+  .values .card__body {
+    position: relative;
+    gap: 0.65rem;
+    padding: 1.4rem;
+  }
+
+  .value-card__number {
+    position: absolute;
+    top: 1rem;
+    right: 1.15rem;
+    color: #6f8aa8;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  .value-card h3 {
+    font-size: 1.05rem;
+  }
+
+  .value-card p {
+    color: var(--color-muted);
+    font-size: 0.86rem;
+    line-height: 1.6;
+  }
+
+  .commitment {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: #fff;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .commitment .lead {
+    max-width: 62ch;
+  }
+
+  @media (max-width: 760px) {
+    .commitment {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

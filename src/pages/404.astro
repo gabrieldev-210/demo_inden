@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+import Button from '../components/ui/Button.astro';
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description="La página que buscas no existe o fue movida."
+  noindex
+>
+  <section class="notfound">
+    <div class="container notfound__inner">
+      <span class="notfound__code" aria-hidden="true">404</span>
+      <p class="eyebrow">Página no encontrada</p>
+      <h1>No encontramos lo que buscabas</h1>
+      <p class="lead">
+        Es posible que la página haya sido movida o que el enlace ya no esté disponible.
+        Puedes volver al inicio o explorar nuestras secciones principales.
+      </p>
+      <div class="notfound__actions">
+        <Button href="/" icon="arrow-right">Volver al inicio</Button>
+        <Button href="/especialidades/" variant="ghost" icon="stethoscope">Ver especialidades</Button>
+        <Button href="/contacto/" variant="ghost" icon="mail">Contacto</Button>
+      </div>
+      <div class="notfound__help">
+        <Icon name="search" size={18} />
+        <span>También puedes buscar un médico en el <a href="/directorio/">directorio médico</a>.</span>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound {
+    display: flex;
+    min-height: 65vh;
+    align-items: center;
+    padding-block: 4rem;
+    background:
+      radial-gradient(circle at 80% 20%, rgba(40, 175, 215, 0.14), transparent 30%),
+      linear-gradient(180deg, #edf6fb 0%, #f7fafc 100%);
+  }
+
+  .notfound__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    max-width: 720px;
+  }
+
+  .notfound__code {
+    color: var(--color-primary-100);
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 14vw, 10rem);
+    font-weight: 800;
+    letter-spacing: -0.08em;
+    line-height: 0.85;
+  }
+
+  .notfound h1 {
+    max-width: 16ch;
+  }
+
+  .notfound .lead {
+    max-width: 55ch;
+  }
+
+  .notfound__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .notfound__help {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-size: 0.86rem;
+  }
+
+  .notfound__help a {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+</style>

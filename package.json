@@ -1,0 +1,27 @@
+{
+  "name": "inden-web",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:pages": "astro build && node scripts/prepare-pages.mjs",
+    "preview": "astro preview",
+    "preview:pages": "node scripts/preview-pages.mjs",
+    "check": "astro check",
+    "import": "node scripts/import-content.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.3.8",
+    "lucide-astro": "^0.556.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Dr. Ammar Ibrahim",
+  "slug": "dr-ammar-ibrahim",
+  "specialty": "cirugia-general",
+  "specialtyLabel": "Cirugía General",
+  "role": "Director General",
+  "phone": "809-385-0451",
+  "extension": "561",
+  "schedule": "7:30 am / 4:00 pm",
+  "photo": "/images/doctors/dr-ammar-ibrahim.jpg",
+  "featured": true,
+  "order": 1
+}

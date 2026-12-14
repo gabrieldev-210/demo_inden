@@ -1,0 +1,195 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Section from '../components/ui/Section.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Icon from '../components/ui/Icon.astro';
+import Button from '../components/ui/Button.astro';
+import ContactCTA from '../components/sections/ContactCTA.astro';
+
+const results = [
+  { value: '13.45%', label: 'de la población evaluada tiene diabetes' },
+  { value: '9.3%', label: 'padece prediabetes' },
+  { value: '58%', label: 'de las personas con diabetes tienen hipertensión' },
+  { value: '43%', label: 'nunca se ha medido la glicemia' },
+  { value: '74%', label: 'de los diabéticos tiene un familiar directo con diabetes' },
+  { value: '50%', label: 'de los diabéticos presenta obesidad visceral' },
+];
+
+const lines = [
+  {
+    icon: 'microscope',
+    title: 'Epidemiología',
+    text: 'Estudios poblacionales para entender la prevalencia, los factores de riesgo y el impacto de la diabetes en República Dominicana.',
+  },
+  {
+    icon: 'graduation-cap',
+    title: 'Educación y prevención',
+    text: 'Investigación aplicada a programas educativos, campañas de prevención y adherencia al tratamiento.',
+  },
+  {
+    icon: 'heart-pulse',
+    title: 'Complicaciones',
+    text: 'Evaluación de complicaciones crónicas como nefropatía, retinopatía, pie diabético y enfermedad cardiovascular.',
+  },
+];
+---
+
+<BaseLayout
+  title="Investigación"
+  description="Investigación en diabetes y endocrinología en el INDEN. Conoce el estudio de caracterización de la diabetes tipo 2 en República Dominicana."
+>
+  <PageHero
+    eyebrow="Investigación"
+    title="Generamos conocimiento para transformar la salud"
+    description="La investigación nos permite entender mejor la diabetes en República Dominicana y mejorar la prevención, el diagnóstico y el tratamiento."
+    image="/images/research.jpg"
+    imageAlt="Investigación en el INDEN"
+    breadcrumbs={[{ label: 'Formación', href: '/educacion/' }, { label: 'Investigación' }]}
+  >
+    <div class="cluster" style="margin-top: .6rem;">
+      <Button href="/contacto/" icon="mail">Colaborar en investigación</Button>
+      <Button href="/educacion/" variant="ghost" icon="graduation-cap">Ver formación</Button>
+    </div>
+  </PageHero>
+
+  <Section>
+    <div class="research-intro">
+      <div class="stack stack-md">
+        <p class="eyebrow">Nuestra investigación</p>
+        <h2>Entender la diabetes para actuar antes</h2>
+        <p class="lead">
+          En 2019 presentamos, junto a la Universidad Iberoamericana (UNIBE), el estudio
+          «Caracterización de la diabetes mellitus tipo 2 en República Dominicana».
+        </p>
+        <p>
+          Se evaluaron más de 10,500 personas de todas las provincias del país. Los resultados permitieron
+          determinar estadísticas clave sobre prevalencia, diagnóstico, hipertensión, obesidad y hábitos
+          de la población dominicana.
+        </p>
+        <div class="cluster">
+          <span class="badge badge--primary">2019</span>
+          <span class="badge badge--accent">UNIBE</span>
+          <span class="badge">+10,500 personas evaluadas</span>
+        </div>
+      </div>
+      <div class="research-intro__media">
+        <img src="/images/research.jpg" alt="Investigador trabajando en el laboratorio" loading="lazy" />
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="soft">
+    <SectionHeading
+      eyebrow="Resultados"
+      title="La diabetes en cifras"
+      description="Datos clave del estudio de caracterización de la diabetes tipo 2 en República Dominicana."
+      align="center"
+    />
+    <div class="results">
+      {results.map((result) => (
+        <article class="result-card">
+          <strong>{result.value}</strong>
+          <span>{result.label}</span>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section>
+    <SectionHeading
+      eyebrow="Líneas de trabajo"
+      title="¿Qué investigamos?"
+      description="Nuestras líneas de investigación buscan generar evidencia útil para pacientes, profesionales y políticas de salud."
+    />
+    <div class="grid grid--3">
+      {lines.map((line) => (
+        <article class="card line-card">
+          <div class="card__body">
+            <span class="icon-badge"><Icon name={line.icon} size={24} /></span>
+            <h3>{line.title}</h3>
+            <p>{line.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <ContactCTA />
+</BaseLayout>
+
+<style>
+  .research-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .research-intro__media img {
+    width: 100%;
+    aspect-ratio: 4 / 3.2;
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+    box-shadow: var(--shadow-md);
+  }
+
+  .results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .result-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: var(--shadow-xs);
+  }
+
+  .result-card strong {
+    color: var(--color-accent-600);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.4vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  .result-card span {
+    color: var(--color-muted);
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .line-card .card__body {
+    gap: 0.75rem;
+    padding: 1.5rem;
+  }
+
+  .line-card p {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 900px) {
+    .research-intro {
+      grid-template-columns: 1fr;
+    }
+
+    .results {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .results {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

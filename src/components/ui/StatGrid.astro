@@ -1,0 +1,79 @@
+---
+const { stats = [], light = false, class: className } = Astro.props;
+---
+
+<div class:list={['stats', light && 'stats--light', className]}>
+  {stats.map((stat) => (
+    <div class="stat">
+      <span class="stat__value">{stat.value}</span>
+      <span class="stat__label">{stat.label}</span>
+      {stat.detail && <span class="stat__detail">{stat.detail}</span>}
+    </div>
+  ))}
+</div>
+
+<style>
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 1.25rem 1.35rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .stat__value {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--color-primary);
+    line-height: 1;
+  }
+
+  .stat__label {
+    color: var(--color-text);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .stat__detail {
+    color: var(--color-muted);
+    font-size: 0.76rem;
+  }
+
+  .stats--light .stat {
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(6px);
+  }
+
+  .stats--light .stat__value,
+  .stats--light .stat__label {
+    color: #fff;
+  }
+
+  .stats--light .stat__detail {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  @media (max-width: 900px) {
+    .stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .stats {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,13 @@
+{
+  "name": "Dr. Miguel Díaz",
+  "slug": "dr-miguel-diaz",
+  "specialty": "diabetologia-y-nutricion",
+  "specialtyLabel": "Diabetología – Nutrición",
+  "role": "",
+  "phone": "809-385-0451",
+  "extension": "701",
+  "schedule": "7:30 am / 12:00 m",
+  "photo": "/images/doctors/dr-miguel-diaz.jpg",
+  "featured": false,
+  "order": 14
+}

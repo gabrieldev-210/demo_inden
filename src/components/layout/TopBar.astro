@@ -1,0 +1,95 @@
+---
+import Icon from '../ui/Icon.astro';
+import site from '../../data/site.json';
+---
+
+<div class="topbar">
+  <div class="container topbar__inner">
+    <p class="topbar__school">
+      <Icon name="award" size={15} />
+      <span>{site.hospitalName}</span>
+    </p>
+    <div class="topbar__links">
+      <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>
+        <Icon name="phone" size={15} />
+        {site.phone}
+      </a>
+      <a href={site.whatsappUrl} target="_blank" rel="noopener">
+        <Icon name="message-circle" size={15} />
+        WhatsApp
+      </a>
+      <span class="topbar__location">
+        <Icon name="map-pin" size={15} />
+        {site.city}, {site.country}
+      </span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .topbar {
+    background: var(--color-primary-700);
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 0.78rem;
+  }
+
+  .topbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 38px;
+  }
+
+  .topbar__school,
+  .topbar__links,
+  .topbar__links a,
+  .topbar__location {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .topbar__school {
+    margin: 0;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .topbar__links {
+    gap: 1.15rem;
+  }
+
+  .topbar__links a {
+    color: rgba(255, 255, 255, 0.86);
+    font-weight: 500;
+  }
+
+  .topbar__links a:hover {
+    color: #fff;
+  }
+
+  .topbar__location {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  @media (max-width: 900px) {
+    .topbar__school {
+      display: none;
+    }
+
+    .topbar__inner {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .topbar__location {
+      display: none;
+    }
+
+    .topbar__links {
+      gap: 0.8rem;
+    }
+  }
+</style>

@@ -1,0 +1,123 @@
+---
+import Icon from '../ui/Icon.astro';
+import site from '../../data/site.json';
+---
+
+<form
+  class="contact-form"
+  data-contact-form
+  data-whatsapp={site.whatsappPhone}
+  data-email={site.email}
+  novalidate
+>
+  <div class="contact-form__grid">
+    <div class="field">
+      <label for="contact-name">Nombre completo *</label>
+      <input class="input" id="contact-name" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required />
+    </div>
+    <div class="field">
+      <label for="contact-phone">Teléfono *</label>
+      <input class="input" id="contact-phone" name="telefono" type="tel" autocomplete="tel" placeholder="809-000-0000" required />
+    </div>
+    <div class="field">
+      <label for="contact-email">Correo electrónico</label>
+      <input class="input" id="contact-email" name="email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" />
+    </div>
+    <div class="field">
+      <label for="contact-subject">Asunto</label>
+      <input class="input" id="contact-subject" name="asunto" type="text" placeholder="¿En qué podemos ayudarte?" />
+    </div>
+    <div class="field contact-form__full">
+      <label for="contact-message">Mensaje *</label>
+      <textarea class="textarea" id="contact-message" name="mensaje" placeholder="Escribe tu consulta" required></textarea>
+    </div>
+  </div>
+
+  <label class="checkbox">
+    <input type="checkbox" name="consent" required />
+    <span>Autorizo el uso de mis datos para responder a esta solicitud. He leído la <a href="/politica-de-privacidad/">política de privacidad</a>.</span>
+  </label>
+
+  <p class="form-note">
+    Por seguridad, no incluyas información clínica sensible en este formulario. Si es una urgencia, llama al
+    <a href={`tel:${site.emergencyPhone.replace(/[^\d+]/g, '')}`}>{site.emergencyPhone}</a>.
+  </p>
+
+  <button class="btn btn--primary" type="submit">
+    <Icon name="message-circle" size={18} />
+    Enviar por WhatsApp
+  </button>
+
+  <div class="form-status form-status--success" data-form-status hidden aria-live="polite"></div>
+</form>
+
+<style>
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+  }
+
+  .contact-form__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .contact-form__full {
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 640px) {
+    .contact-form__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  // @ts-nocheck
+  document.querySelectorAll('[data-contact-form]').forEach((form) => {
+    const status = form.querySelector('[data-form-status]');
+    const whatsapp = form.dataset.whatsapp || '';
+    const email = form.dataset.email || '';
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const data = new FormData(form);
+      const nombre = String(data.get('nombre') || '').trim();
+      const telefono = String(data.get('telefono') || '').trim();
+      const correo = String(data.get('email') || '').trim();
+      const asunto = String(data.get('asunto') || '').trim();
+      const mensaje = String(data.get('mensaje') || '').trim();
+
+      const text = [
+        `Hola, soy ${nombre}.`,
+        `Teléfono: ${telefono}`,
+        correo ? `Correo: ${correo}` : '',
+        asunto ? `Asunto: ${asunto}` : '',
+        '',
+        mensaje,
+        '',
+        'Enviado desde el formulario de inden.do',
+      ].filter(Boolean).join('\n');
+
+      const waUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`;
+      const mailUrl = `mailto:${email}?subject=${encodeURIComponent(asunto || 'Contacto desde la web')}&body=${encodeURIComponent(text)}`;
+
+      window.open(waUrl, '_blank', 'noopener');
+
+      if (status) {
+        status.hidden = false;
+        status.innerHTML = `Se abrió WhatsApp con tu mensaje. Si no se abrió, <a href="${waUrl}" target="_blank" rel="noopener">haz clic aquí</a> o <a href="${mailUrl}">envíanos un correo</a>.`;
+      }
+
+      form.reset();
+    });
+  });
+</script>

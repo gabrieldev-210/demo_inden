@@ -1,0 +1,47 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import NewsGrid from '../../components/sections/NewsGrid.astro';
+import { getNews } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const news = await getNews();
+  return news.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const { Content } = await render(item.entry);
+const allNews = await getNews();
+const related = allNews
+  .filter((news) => news.slug !== item.slug && news.category === item.category)
+  .slice(0, 3);
+const fallbackRelated = allNews.filter((news) => news.slug !== item.slug).slice(0, 3);
+const relatedItems = related.length >= 3 ? related : fallbackRelated;
+---
+
+<ArticleLayout
+  title={item.title}
+  excerpt={item.excerpt}
+  date={item.date}
+  category={item.category}
+  cover={item.cover}
+  author={item.author}
+  bodyText={item.entry.body ?? ''}
+>
+  <Content />
+
+  <Section slot="after" tone="surface">
+    <SectionHeading
+      eyebrow="Sigue leyendo"
+      title="Otras noticias del INDEN"
+      link="/noticias/"
+      linkLabel="Ver todas las noticias"
+    />
+    <NewsGrid items={relatedItems} />
+  </Section>
+</ArticleLayout>

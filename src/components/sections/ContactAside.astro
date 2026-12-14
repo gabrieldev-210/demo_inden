@@ -1,0 +1,85 @@
+---
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+import site from '../../data/site.json';
+
+const { specialty = '', doctor = '', title = '¿Necesitas una cita?', ctaLabel = 'Solicitar cita', ctaHref } = Astro.props;
+const params = new URLSearchParams();
+if (specialty) params.set('specialty', specialty);
+if (doctor) params.set('doctor', doctor);
+const defaultHref = `/cita/${params.toString() ? `?${params.toString()}` : ''}`;
+const finalHref = ctaHref || defaultHref;
+---
+
+<aside class="contact-aside">
+  <div class="card contact-aside__card">
+    <span class="icon-badge icon-badge--accent"><Icon name="calendar" size={24} /></span>
+    <h3>{title}</h3>
+    <p>Solicita tu cita y el equipo del INDEN te contactará para confirmar disponibilidad.</p>
+    <Button href={finalHref} variant="primary" icon="arrow-right" class="btn--block">{ctaLabel}</Button>
+    <Button href={site.whatsappUrl} variant="ghost" icon="message-circle" class="btn--block" target="_blank" rel="noopener">
+      Escribir por WhatsApp
+    </Button>
+    <div class="contact-aside__phone">
+      <Icon name="phone" size={16} />
+      <span>o llámanos al <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>{site.phone}</a></span>
+    </div>
+  </div>
+
+  <div class="card contact-aside__card contact-aside__card--soft">
+    <span class="icon-badge"><Icon name="clock" size={22} /></span>
+    <h3>Horario</h3>
+    <p>{site.hours}</p>
+    <div class="contact-aside__phone">
+      <Icon name="map-pin" size={16} />
+      <span>{site.address}, {site.city}</span>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .contact-aside {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .contact-aside__card {
+    gap: 0.7rem;
+    padding: 1.35rem;
+  }
+
+  .contact-aside__card h3 {
+    font-size: 1.12rem;
+  }
+
+  .contact-aside__card p {
+    color: var(--color-muted);
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  .contact-aside__card--soft {
+    background: var(--color-primary-050);
+    border-color: transparent;
+  }
+
+  .contact-aside__phone {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .contact-aside__card--soft .contact-aside__phone {
+    border-color: var(--color-primary-100);
+  }
+
+  .contact-aside__phone a {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+</style>

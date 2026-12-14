@@ -1,0 +1,332 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import StatGrid from '../../components/ui/StatGrid.astro';
+import Button from '../../components/ui/Button.astro';
+import Icon from '../../components/ui/Icon.astro';
+import ContactCTA from '../../components/sections/ContactCTA.astro';
+import { getDoctors } from '../../lib/content';
+
+const stats = [
+  { value: '+50', label: 'años de historia', detail: 'Desde 1972' },
+  { value: '25', label: 'especialidades', detail: 'Atención integral' },
+  { value: '44', label: 'especialistas', detail: 'Equipo multidisciplinario' },
+  { value: '+300', label: 'egresados', detail: 'Formación médica' },
+];
+
+const doctors = await getDoctors();
+const findDoctor = (name) => doctors.find((doctor) => doctor.name.toLowerCase().includes(name.toLowerCase()));
+
+const authorities = [
+  {
+    name: 'Dr. Ammar Ibrahim',
+    role: 'Director General',
+    specialty: 'Cirugía General',
+    photo: findDoctor('Ammar Ibrahim')?.photo || '/images/doctor-placeholder.svg',
+  },
+  {
+    name: 'Dr. Francisco Valerio',
+    role: 'Encargado de Consultas de Diabetes',
+    specialty: 'Diabetología – Nutrición',
+    photo: findDoctor('Francisco Valerio')?.photo || '/images/doctor-placeholder.svg',
+  },
+  {
+    name: 'Dra. Carmen Méndez',
+    role: 'Encargada de Endocrinología',
+    specialty: 'Endocrinología',
+    photo: findDoctor('Carmen Méndez')?.photo || '/images/doctor-placeholder.svg',
+  },
+  {
+    name: 'Mercedes Toral de Hazoury',
+    role: 'Presidenta del Patronato',
+    specialty: 'Patronato contra la Diabetes',
+    photo: '/images/doctor-placeholder.svg',
+  },
+];
+---
+
+<BaseLayout
+  title="Quiénes somos"
+  description="Conoce el Instituto Nacional de Diabetes, Endocrinología y Nutrición: más de 50 años de historia, atención médica, docencia e investigación."
+>
+  <PageHero
+    eyebrow="Nuestra institución"
+    title="Más de 50 años cuidando y educando"
+    description="Somos el primer y más importante centro del país dedicado al cuidado, la educación y el tratamiento de la diabetes y las enfermedades endocrinológicas."
+    image="/images/about.png"
+    imageAlt="Especialista del INDEN atendiendo a una paciente"
+    breadcrumbs={[{ label: 'Nosotros' }]}
+  >
+    <div class="cluster" style="margin-top: .6rem;">
+      <Button href="/cita/" icon="calendar">Solicitar cita</Button>
+      <Button href="/nosotros/historia/" variant="ghost" icon="arrow-right">Conocer nuestra historia</Button>
+    </div>
+  </PageHero>
+
+  <Section>
+    <div class="about-intro">
+      <div class="stack stack-md">
+        <p class="eyebrow">Quiénes somos</p>
+        <h2>Una institución al servicio de la salud dominicana</h2>
+        <p class="lead">
+          El INDEN nació en 1972 con una misión clara: ofrecer atención especializada a las personas que viven con diabetes
+          y garantizar acceso a medicamentos, educación y tratamiento, especialmente a quienes tienen menos recursos.
+        </p>
+        <p>
+          Hoy somos un hospital escuela que integra asistencia médica, docencia e investigación. Nuestro equipo
+          multidisciplinario acompaña a pacientes y familias en cada etapa: prevención, diagnóstico, tratamiento,
+          educación y apoyo emocional.
+        </p>
+        <div class="cluster">
+          <Button href="/nosotros/mision-vision-y-valores/" icon="arrow-right">Misión, visión y valores</Button>
+          <Button href="/educacion/" variant="ghost" icon="graduation-cap">Formación médica</Button>
+        </div>
+      </div>
+
+      <div class="about-intro__media">
+        <img src="/images/why-us.jpg" alt="Equipo médico del INDEN" loading="lazy" />
+        <div class="about-intro__stat">
+          <strong>1972</strong>
+          <span>Fundación del INDEN</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-stats">
+      <StatGrid stats={stats} />
+    </div>
+  </Section>
+
+  <Section tone="soft">
+    <SectionHeading
+      eyebrow="Nuestro propósito"
+      title="Una misión, una visión y valores que nos guían"
+      description="Todo lo que hacemos está orientado a mejorar la calidad de vida de nuestros pacientes y sus familias."
+      align="center"
+    />
+    <div class="grid grid--3">
+      <article class="card principle-card">
+        <div class="card__body">
+          <span class="icon-badge"><Icon name="heart-handshake" size={24} /></span>
+          <h3>Misión</h3>
+          <p>Proporcionar servicios de salud de alta calidad, con equipos, medicamentos y educación para los pacientes que viven con diabetes y para todo aquel que lo solicite.</p>
+        </div>
+      </article>
+      <article class="card principle-card">
+        <div class="card__body">
+          <span class="icon-badge icon-badge--accent"><Icon name="eye" size={24} /></span>
+          <h3>Visión</h3>
+          <p>Ser el centro de salud modelo más grande y de mayor influencia para la educación, prevención y tratamiento de la diabetes y las enfermedades endocrinológicas.</p>
+        </div>
+      </article>
+      <article class="card principle-card">
+        <div class="card__body">
+          <span class="icon-badge"><Icon name="sparkles" size={24} /></span>
+          <h3>Valores</h3>
+          <p>Servicio, calidad, ética, responsabilidad, humanización, multiplicación del conocimiento y expansión.</p>
+        </div>
+      </article>
+    </div>
+  </Section>
+
+  <Section>
+    <div class="history-preview">
+      <div class="history-preview__media">
+        <img src="/images/history.jpg" alt="Historia del INDEN" loading="lazy" />
+      </div>
+      <div class="stack stack-md">
+        <p class="eyebrow">Nuestra historia</p>
+        <h2>Una trayectoria construida con compromiso</h2>
+        <p class="lead">
+          Desde la fundación del Patronato de Lucha Contra la Diabetes hasta la creación de las residencias médicas,
+          cada etapa ha fortalecido nuestro compromiso con la salud.
+        </p>
+        <div class="history-preview__dates">
+          <div><strong>1972</strong><span>Fundación del Patronato y del INDEN.</span></div>
+          <div><strong>1988</strong><span>Primera Residencia de Diabetes y Nutrición.</span></div>
+          <div><strong>1991</strong><span>Inicio de la Residencia de Oftalmología.</span></div>
+          <div><strong>2011</strong><span>Especialidad de Cirujanos de Pie Diabético.</span></div>
+        </div>
+        <Button href="/nosotros/historia/" icon="arrow-right">Ver historia completa</Button>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="surface">
+    <SectionHeading
+      eyebrow="Autoridades"
+      title="Quiénes lideran el INDEN"
+      description="Un equipo comprometido con la excelencia clínica, la formación y el servicio a la comunidad."
+      align="center"
+    />
+    <div class="grid grid--4">
+      {authorities.map((person) => (
+        <article class="card authority-card">
+          <div class="authority-card__photo">
+            <img src={person.photo} alt={person.name} loading="lazy" />
+          </div>
+          <div class="card__body">
+            <p class="authority-card__specialty">{person.specialty}</p>
+            <h3>{person.name}</h3>
+            <p class="authority-card__role">{person.role}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <ContactCTA />
+</BaseLayout>
+
+<style>
+  .about-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .about-intro__media {
+    position: relative;
+  }
+
+  .about-intro__media img {
+    width: 100%;
+    aspect-ratio: 4 / 3.4;
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .about-intro__stat {
+    position: absolute;
+    right: -0.5rem;
+    bottom: -1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.9rem 1.2rem;
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: var(--shadow-md);
+  }
+
+  .about-intro__stat strong {
+    color: var(--color-accent-600);
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .about-intro__stat span {
+    color: var(--color-muted);
+    font-size: 0.7rem;
+  }
+
+  .about-stats {
+    margin-top: 3rem;
+  }
+
+  .principle-card .card__body {
+    gap: 0.8rem;
+    padding: 1.5rem;
+  }
+
+  .principle-card p {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .history-preview {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .history-preview__media img {
+    width: 100%;
+    aspect-ratio: 4 / 3.2;
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+    box-shadow: var(--shadow-md);
+  }
+
+  .history-preview__dates {
+    display: grid;
+    gap: 0.65rem;
+    margin: 0.5rem 0;
+  }
+
+  .history-preview__dates div {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 0.75rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .history-preview__dates strong {
+    color: var(--color-accent-600);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+  }
+
+  .history-preview__dates span {
+    color: var(--color-muted);
+    font-size: 0.86rem;
+  }
+
+  .authority-card__photo {
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background: var(--color-primary-050);
+  }
+
+  .authority-card__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .authority-card__specialty {
+    color: var(--color-accent-600);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .authority-card h3 {
+    font-size: 1rem;
+  }
+
+  .authority-card__role {
+    color: var(--color-muted);
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 900px) {
+    .about-intro,
+    .history-preview {
+      grid-template-columns: 1fr;
+    }
+
+    .about-intro__media {
+      max-width: 520px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .about-intro__stat {
+      right: 0.25rem;
+    }
+  }
+</style>

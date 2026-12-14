@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import QuickActions from '../components/sections/QuickActions.astro';
+import TrustBar from '../components/sections/TrustBar.astro';
+import Section from '../components/ui/Section.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import SpecialtyGrid from '../components/sections/SpecialtyGrid.astro';
+import WhyUs from '../components/sections/WhyUs.astro';
+import ServiceGrid from '../components/sections/ServiceGrid.astro';
+import DoctorGrid from '../components/sections/DoctorGrid.astro';
+import NewsGrid from '../components/sections/NewsGrid.astro';
+import ContactCTA from '../components/sections/ContactCTA.astro';
+import { getDoctors, getNews, getServices, getSpecialties } from '../lib/content';
+import site from '../data/site.json';
+
+const specialties = await getSpecialties();
+const featuredSpecialties = specialties.filter((item) => item.featured).slice(0, 8);
+const services = (await getServices()).filter((item) => item.featured).slice(0, 6);
+const doctors = (await getDoctors()).filter((item) => item.featured).slice(0, 4);
+const news = (await getNews()).slice(0, 3);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'INDEN',
+  url: site.url,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${site.url}/directorio/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+---
+
+<BaseLayout
+  description="Hospital especializado en diabetes, endocrinología y nutrición en Santo Domingo. Solicita tu cita, encuentra tu especialista y conoce nuestros servicios."
+  schema={schema}
+>
+  <Hero />
+  <QuickActions />
+  <TrustBar />
+
+  <Section>
+    <SectionHeading
+      eyebrow="Especialidades"
+      title="Atención especializada para cada necesidad"
+      description="Un equipo multidisciplinario que cubre las principales áreas relacionadas con la diabetes, la endocrinología y la nutrición."
+      link="/especialidades/"
+      linkLabel="Ver todas las especialidades"
+    />
+    <div>
+      <SpecialtyGrid items={featuredSpecialties} />
+    </div>
+  </Section>
+
+  <WhyUs />
+
+  <Section tone="surface">
+    <SectionHeading
+      eyebrow="Servicios"
+      title="Servicios pensados para tu comodidad"
+      description="Laboratorio, imágenes, hemodiálisis, farmacia, óptica y más, en un mismo lugar."
+      link="/servicios/"
+      linkLabel="Conocer todos los servicios"
+    />
+    <div>
+      <ServiceGrid items={services} />
+    </div>
+  </Section>
+
+  <Section>
+    <SectionHeading
+      eyebrow="Directorio médico"
+      title="Especialistas que te acompañan"
+      description="Conoce a los profesionales que forman parte del equipo del INDEN y encuentra al especialista que necesitas."
+      link="/directorio/"
+      linkLabel="Ver directorio completo"
+    />
+    <div>
+      <DoctorGrid items={doctors} />
+    </div>
+  </Section>
+
+  <Section tone="soft">
+    <SectionHeading
+      eyebrow="Actualidad"
+      title="Noticias y actividad institucional"
+      description="Jornadas, campañas, reconocimientos y novedades del hospital."
+      link="/noticias/"
+      linkLabel="Ver todas las noticias"
+    />
+    <div>
+      <NewsGrid items={news} />
+    </div>
+  </Section>
+
+  <ContactCTA />
+</BaseLayout>

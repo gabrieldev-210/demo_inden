@@ -1,0 +1,17 @@
+---
+import ServiceCard from '../cards/ServiceCard.astro';
+
+const { items = [], class: className } = Astro.props;
+---
+
+<div class:list={['grid grid--3', className]}>
+  {items.map((service) => (
+    <ServiceCard
+      title={service.title}
+      slug={service.slug}
+      summary={service.summary}
+      image={service.image}
+      icon={service.icon}
+    />
+  ))}
+</div>

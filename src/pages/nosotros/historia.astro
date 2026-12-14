@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/ui/PageHero.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import Timeline from '../../components/sections/Timeline.astro';
+import ContactCTA from '../../components/sections/ContactCTA.astro';
+import Button from '../../components/ui/Button.astro';
+
+const milestones = [
+  { year: '1972', title: 'Nace el INDEN', text: 'El 26 de octubre se funda el Patronato de Lucha Contra la Diabetes y el 30 de noviembre queda constituido el Instituto Nacional de Diabetes, Endocrinología y Nutrición.' },
+  { year: '1976', title: 'Filial de la IDF', text: 'El INDEN se convierte en filial en República Dominicana de la Federación Internacional de Diabetes.' },
+  { year: '1988', title: 'Primera residencia', text: 'Se funda la primera Residencia de Diabetes y Nutrición del país, marcando un hito en la formación médica especializada.' },
+  { year: '1991', title: 'Residencia de Oftalmología', text: 'Se inicia la formación de especialistas en oftalmología para atender las complicaciones oculares de la diabetes.' },
+  { year: '2011', title: 'Cirujanos de Pie Diabético', text: 'Se crea la especialidad de Cirujanos de Pie Diabético, dirigida a cirujanos generales.' },
+  { year: '2016–2017', title: 'Presidencia IDF-SACA', text: 'El Dr. Ammar Ibrahim preside la región Sudamérica, Centroamérica y el Caribe Hispano de la Federación Internacional de Diabetes.' },
+  { year: '2019', title: 'Investigación con UNIBE', text: 'Se presenta el estudio «Caracterización de la diabetes mellitus tipo 2 en República Dominicana», con más de 10,500 personas evaluadas.' },
+];
+---
+
+<BaseLayout
+  title="Historia"
+  description="Conoce la historia del INDEN, desde su fundación en 1972 hasta convertirse en el principal centro de diabetes de República Dominicana."
+>
+  <PageHero
+    eyebrow="Nuestra historia"
+    title="Más de 50 años de compromiso"
+    description="Desde 1972, el INDEN ha sido un referente en la atención, educación e investigación de la diabetes en República Dominicana."
+    image="/images/history.jpg"
+    imageAlt="Historia del INDEN"
+    breadcrumbs={[{ label: 'Nosotros', href: '/nosotros/' }, { label: 'Historia' }]}
+  />
+
+  <Section>
+    <div class="founder">
+      <div class="founder__media">
+        <img src="/images/founder.jpg" alt="Dr. Jorge Abraham Hazoury Bahlés" loading="lazy" />
+        <p class="founder__caption">Dr. Jorge Abraham Hazoury Bahlés<br /><span>Fundador del INDEN</span></p>
+      </div>
+      <div class="stack stack-md">
+        <p class="eyebrow">El origen</p>
+        <h2>Una visión que cambió la lucha contra la diabetes</h2>
+        <p class="lead">
+          El doctor Jorge Abraham Hazoury Bahlés regresó al país tras especializarse en Endocrinología en España
+          y encontró una población de pacientes diabéticos sin protección institucional.
+        </p>
+        <p>
+          Esa realidad lo llevó a fundar el Patronato de Lucha Contra la Diabetes el 26 de octubre de 1972 y,
+          casi de inmediato, el Instituto Nacional de Diabetes, Endocrinología y Nutrición el 30 de noviembre del mismo año.
+        </p>
+        <p>
+          Desde entonces, el hospital ha brindado atención especializada a miles de pacientes en todo el territorio nacional,
+          con medicamentos subsidiados y acceso gratuito para niños y adolescentes.
+        </p>
+        <Button href="/nosotros/mision-vision-y-valores/" icon="arrow-right">Nuestra misión y valores</Button>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="soft">
+    <SectionHeading
+      eyebrow="Línea de tiempo"
+      title="Momentos que marcaron nuestra historia"
+      description="Un recorrido por los hitos que consolidaron al INDEN como institución de referencia."
+    />
+    <Timeline items={milestones} />
+  </Section>
+
+  <Section>
+    <div class="legacy">
+      <div>
+        <p class="eyebrow">Nuestro legado</p>
+        <h2>Formación, investigación y servicio</h2>
+        <p class="lead">
+          Más de 300 especialistas graduados, tres programas de residencia y una trayectoria de investigación
+          que ha contribuido a entender mejor la diabetes en el país.
+        </p>
+      </div>
+      <div class="legacy__stats">
+        <div><strong>+300</strong><span>especialistas graduados</span></div>
+        <div><strong>3</strong><span>programas de formación</span></div>
+        <div><strong>1976</strong><span>filial de la IDF</span></div>
+      </div>
+    </div>
+  </Section>
+
+  <ContactCTA />
+</BaseLayout>
+
+<style>
+  .founder {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .founder__media {
+    text-align: center;
+  }
+
+  .founder__media img {
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .founder__caption {
+    margin-top: 0.9rem;
+    color: var(--color-primary);
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .founder__caption span {
+    color: var(--color-muted);
+    font-size: 0.78rem;
+    font-weight: 400;
+  }
+
+  .legacy {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .legacy__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+
+  .legacy__stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 1.2rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: #fff;
+    text-align: center;
+  }
+
+  .legacy__stats strong {
+    color: var(--color-primary);
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  .legacy__stats span {
+    color: var(--color-muted);
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+
+  @media (max-width: 900px) {
+    .founder,
+    .legacy {
+      grid-template-columns: 1fr;
+    }
+
+    .legacy__stats {
+      max-width: 520px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .legacy__stats {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

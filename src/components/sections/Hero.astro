@@ -1,0 +1,287 @@
+---
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+
+const {
+  eyebrow = 'Hospital Escuela Dr. Jorge Abraham Hazoury Bahlés',
+  title = 'Cuidamos tu salud con especialistas en diabetes y endocrinología',
+  description = 'Atención integral, tecnología y un equipo humano comprometido con tu bienestar. Más de 50 años acompañando a pacientes y familias en República Dominicana.',
+  image = '/images/hero.jpg',
+  imageAlt = 'Equipo médico del INDEN',
+} = Astro.props;
+---
+
+<section class="hero">
+  <div class="hero__pattern" aria-hidden="true"></div>
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <p class="hero__eyebrow"><span></span>{eyebrow}</p>
+      <h1>{title}</h1>
+      <p class="lead hero__lead">{description}</p>
+
+      <div class="hero__actions">
+        <Button href="/cita/" icon="calendar">Solicitar cita</Button>
+        <Button href="/directorio/" variant="ghost" icon="search">Encontrar especialista</Button>
+      </div>
+
+      <div class="hero__trust">
+        <div class="hero__trust-item">
+          <strong>+50</strong>
+          <span>años de experiencia</span>
+        </div>
+        <div class="hero__trust-item">
+          <strong>25</strong>
+          <span>especialidades</span>
+        </div>
+        <div class="hero__trust-item">
+          <strong>44</strong>
+          <span>especialistas</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__media">
+      <div class="hero__image">
+        <img src={image} alt={imageAlt} width="1800" height="900" loading="eager" />
+      </div>
+
+      <div class="hero__float hero__float--badge">
+        <span class="hero__float-value">+50</span>
+        <span class="hero__float-label">años cuidando<br />y educando</span>
+      </div>
+
+      <div class="hero__float hero__float--card">
+        <span class="icon-badge icon-badge--accent"><Icon name="shield-check" size={22} /></span>
+        <div>
+          <strong>Atención integral</strong>
+          <span>Diabetes, endocrinología y nutrición</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(4rem, 8vw, 6.5rem);
+    background:
+      linear-gradient(180deg, #eef7fb 0%, #f7fafc 100%);
+  }
+
+  .hero__pattern {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(18, 59, 109, 0.09) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    top: -180px;
+    right: -120px;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(40, 175, 215, 0.2), transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  .hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    color: var(--color-accent-600);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .hero__eyebrow span {
+    display: inline-block;
+    width: 30px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-accent);
+  }
+
+  .hero h1 {
+    max-width: 15ch;
+  }
+
+  .hero__lead {
+    max-width: 55ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.35rem;
+  }
+
+  .hero__trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .hero__trust-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .hero__trust-item strong {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--color-primary);
+    line-height: 1;
+  }
+
+  .hero__trust-item span {
+    color: var(--color-muted);
+    font-size: 0.76rem;
+  }
+
+  .hero__media {
+    position: relative;
+    padding: 0.75rem 0.75rem 2.5rem 0.75rem;
+  }
+
+  .hero__image {
+    overflow: hidden;
+    aspect-ratio: 4 / 3.35;
+    border-radius: 34px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .hero__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero__float {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(10px);
+  }
+
+  .hero__float--badge {
+    top: -0.4rem;
+    right: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    min-width: 108px;
+    padding: 0.85rem 1rem;
+    border-radius: 20px;
+    text-align: center;
+  }
+
+  .hero__float-value {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    color: var(--color-accent-600);
+    line-height: 1;
+  }
+
+  .hero__float-label {
+    color: var(--color-muted);
+    font-size: 0.68rem;
+    line-height: 1.3;
+  }
+
+  .hero__float--card {
+    bottom: 0.4rem;
+    left: -0.5rem;
+    max-width: 300px;
+    padding: 0.9rem 1.1rem;
+    border-radius: 18px;
+  }
+
+  .hero__float--card strong {
+    display: block;
+    color: var(--color-primary);
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+  }
+
+  .hero__float--card span:last-child {
+    display: block;
+    color: var(--color-muted);
+    font-size: 0.74rem;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 980px) {
+    .hero__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .hero__media {
+      max-width: 620px;
+      margin-inline: auto;
+      width: 100%;
+    }
+
+    .hero h1 {
+      max-width: 18ch;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero__actions .btn {
+      width: 100%;
+    }
+
+    .hero__trust {
+      gap: 1rem 1.25rem;
+    }
+
+    .hero__float--badge {
+      right: 0.25rem;
+    }
+
+    .hero__float--card {
+      left: 0.25rem;
+      right: 0.25rem;
+      max-width: none;
+    }
+  }
+</style>

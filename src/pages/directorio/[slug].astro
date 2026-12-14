@@ -1,0 +1,247 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import Button from '../../components/ui/Button.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import DoctorGrid from '../../components/sections/DoctorGrid.astro';
+import ContactAside from '../../components/sections/ContactAside.astro';
+import ContactCTA from '../../components/sections/ContactCTA.astro';
+import { getDoctors, getSpecialties } from '../../lib/content';
+import site from '../../data/site.json';
+
+export async function getStaticPaths() {
+  const doctors = await getDoctors();
+  return doctors.map((doctor) => ({
+    params: { slug: doctor.slug },
+    props: { doctor },
+  }));
+}
+
+const { doctor } = Astro.props;
+const specialties = await getSpecialties();
+const specialty = specialties.find((item) => item.slug === doctor.specialty);
+const doctors = await getDoctors();
+const colleagues = doctors.filter((item) => item.specialty === doctor.specialty && item.slug !== doctor.slug).slice(0, 4);
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Physician',
+  name: doctor.name,
+  url: `${site.url}/directorio/${doctor.slug}/`,
+  image: new URL(doctor.photo, site.url).href,
+  telephone: doctor.phone,
+  medicalSpecialty: doctor.specialtyLabel,
+  worksFor: {
+    '@type': 'MedicalOrganization',
+    name: 'Instituto Nacional de Diabetes, Endocrinología y Nutrición (INDEN)',
+    url: site.url,
+  },
+};
+---
+
+<BaseLayout title={doctor.name} description={`${doctor.name} — ${doctor.specialtyLabel} en el INDEN. ${doctor.role}`} image={doctor.photo} schema={schema}>
+  <section class="profile-hero">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'Directorio médico', href: '/directorio/' }, { label: doctor.name }]} />
+      <div class="profile">
+        <div class="profile__photo">
+          <img src={doctor.photo} alt={`Fotografía de ${doctor.name}`} width="600" height="600" />
+        </div>
+
+        <div class="profile__content">
+          <p class="eyebrow">{doctor.specialtyLabel}</p>
+          <h1>{doctor.name}</h1>
+          {doctor.role && <p class="profile__role">{doctor.role}</p>}
+
+          <div class="profile__meta">
+            <span><Icon name="clock" size={17} /> {doctor.schedule || 'Horario por confirmar'}</span>
+            {doctor.extension && <span><Icon name="phone" size={17} /> Ext. {doctor.extension}</span>}
+            <span><Icon name="map-pin" size={17} /> {site.address}, {site.city}</span>
+          </div>
+
+          <div class="profile__actions">
+            <Button href={`/cita/?doctor=${doctor.slug}`} icon="calendar">Solicitar cita</Button>
+            <Button href={site.whatsappUrl} variant="ghost" icon="message-circle" target="_blank" rel="noopener">WhatsApp</Button>
+          </div>
+        </div>
+
+        <aside class="profile__aside">
+          <div class="card profile__card">
+            <h2>Datos de contacto</h2>
+            <ul>
+              <li><Icon name="phone" size={17} /> <a href={`tel:${doctor.phone.replace(/[^\d+]/g, '')}`}>{doctor.phone}</a></li>
+              {doctor.extension && <li><Icon name="phone" size={17} /> Extensión {doctor.extension}</li>}
+              <li><Icon name="clock" size={17} /> {doctor.schedule || 'Horario por confirmar'}</li>
+              <li><Icon name="map-pin" size={17} /> {site.address}, {site.city}</li>
+            </ul>
+            {specialty && (
+              <a class="link-arrow" href={`/especialidades/${specialty.slug}/`}>
+                Ver {specialty.title}
+                <Icon name="arrow-right" size={16} />
+              </a>
+            )}
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <Section>
+    <div class="profile-body">
+      <div class="prose">
+        <h2>Sobre el especialista</h2>
+        <p>
+          {doctor.name} forma parte del equipo de {doctor.specialtyLabel} del INDEN.
+          Para conocer su disponibilidad, agendar una consulta o resolver dudas sobre tu atención,
+          utiliza los canales de contacto de esta página.
+        </p>
+        <p>
+          Si necesitas orientación sobre cuál especialidad corresponde a tu caso, el equipo del hospital
+          puede ayudarte por teléfono o WhatsApp.
+        </p>
+      </div>
+      <ContactAside doctor={doctor.slug} title={`Solicitar cita con ${doctor.name}`} />
+    </div>
+  </Section>
+
+  {colleagues.length > 0 && (
+    <Section tone="surface">
+      <SectionHeading
+        eyebrow="Mismo equipo"
+        title={`Otros especialistas en ${doctor.specialtyLabel}`}
+        link="/directorio/"
+        linkLabel="Ver directorio completo"
+      />
+      <DoctorGrid items={colleagues} />
+    </Section>
+  )}
+
+  <ContactCTA />
+</BaseLayout>
+
+<style>
+  .profile-hero {
+    padding-block: 1.75rem clamp(2.5rem, 5vw, 4rem);
+    background: linear-gradient(180deg, #edf6fb 0%, #f7fafc 100%);
+  }
+
+  .profile {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr) 280px;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+    margin-top: 1.5rem;
+  }
+
+  .profile__photo {
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    border: 8px solid #fff;
+    border-radius: 30px;
+    background: var(--color-primary-050);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .profile__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .profile__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding-top: 0.5rem;
+  }
+
+  .profile__role {
+    color: var(--color-muted);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .profile__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-top: 0.35rem;
+    color: var(--color-muted);
+    font-size: 0.88rem;
+  }
+
+  .profile__meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .profile__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .profile__card {
+    gap: 0.8rem;
+    padding: 1.25rem;
+  }
+
+  .profile__card h2 {
+    font-size: 1.05rem;
+  }
+
+  .profile__card ul {
+    display: grid;
+    gap: 0.55rem;
+    list-style: none;
+  }
+
+  .profile__card li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    color: var(--color-muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .profile__card a {
+    color: var(--color-primary);
+  }
+
+  .profile-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.75fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  @media (max-width: 1050px) {
+    .profile {
+      grid-template-columns: 240px minmax(0, 1fr);
+    }
+
+    .profile__aside {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .profile {
+      grid-template-columns: 1fr;
+    }
+
+    .profile__photo {
+      max-width: 280px;
+    }
+
+    .profile-body {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+import Icon from '../ui/Icon.astro';
+import site from '../../data/site.json';
+---
+
+<a
+  class="whatsapp-fab"
+  href={site.whatsappUrl}
+  target="_blank"
+  rel="noopener"
+  aria-label="Escribir por WhatsApp"
+  title="Escribir por WhatsApp"
+>
+  <Icon name="message-circle" size={26} />
+</a>
+
+<style>
+  .whatsapp-fab {
+    position: fixed;
+    right: 1.4rem;
+    bottom: 1.4rem;
+    z-index: 65;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #25d366;
+    color: #fff;
+    box-shadow: 0 16px 35px -12px rgba(37, 211, 102, 0.65);
+    transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+  }
+
+  .whatsapp-fab:hover {
+    transform: translateY(-3px) scale(1.03);
+    color: #fff;
+    box-shadow: 0 22px 40px -14px rgba(37, 211, 102, 0.7);
+  }
+
+  .whatsapp-fab.is-hidden {
+    opacity: 0;
+    transform: translateY(16px);
+    pointer-events: none;
+  }
+
+  @media (max-width: 760px) {
+    .whatsapp-fab {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // @ts-nocheck
+  const fab = document.querySelector('.whatsapp-fab');
+  const footer = document.querySelector('.footer');
+  if (fab && footer && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      ([entry]) => fab.classList.toggle('is-hidden', entry.isIntersecting),
+      { threshold: 0.12 },
+    );
+    observer.observe(footer);
+  }
+</script>

@@ -1,0 +1,13 @@
+{
+  "name": "Dra. Mittier Reyes",
+  "slug": "dra-mittier-reyes",
+  "specialty": "diabetologia-y-nutricion",
+  "specialtyLabel": "Diabetología y Nutrición",
+  "role": "",
+  "phone": "809-385-0451",
+  "extension": "109",
+  "schedule": "8:00 am / 12:00 m",
+  "photo": "/images/doctors/dra-mittier-reyes.jpg",
+  "featured": false,
+  "order": 23
+}

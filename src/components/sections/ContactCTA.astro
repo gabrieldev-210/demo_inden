@@ -1,0 +1,165 @@
+---
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+import site from '../../data/site.json';
+---
+
+<section class="section section--primary contact-cta">
+  <div class="container contact-cta__grid">
+    <div class="contact-cta__content">
+      <p class="eyebrow">Estamos para ayudarte</p>
+      <h2>Tu salud merece una atención cercana y especializada</h2>
+      <p class="lead">
+        Solicita una cita, resuelve tus dudas o visítanos. Nuestro equipo está listo para acompañarte.
+      </p>
+
+      <div class="contact-cta__methods">
+        <a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`}>
+          <span class="icon-badge icon-badge--light"><Icon name="phone" size={20} /></span>
+          <span><small>Llámanos</small><strong>{site.phone}</strong></span>
+        </a>
+        <a href={site.whatsappUrl} target="_blank" rel="noopener">
+          <span class="icon-badge icon-badge--light"><Icon name="message-circle" size={20} /></span>
+          <span><small>WhatsApp</small><strong>Escríbenos</strong></span>
+        </a>
+        <a href={`mailto:${site.email}`}>
+          <span class="icon-badge icon-badge--light"><Icon name="mail" size={20} /></span>
+          <span><small>Correo</small><strong>{site.email}</strong></span>
+        </a>
+        <a href={site.mapUrl} target="_blank" rel="noopener">
+          <span class="icon-badge icon-badge--light"><Icon name="map-pin" size={20} /></span>
+          <span><small>Dirección</small><strong>{site.address}, {site.city}</strong></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-cta__card">
+      <span class="contact-cta__card-icon"><Icon name="calendar" size={26} /></span>
+      <h3>Solicita tu cita</h3>
+      <p>Completa el formulario y te contactaremos para confirmar tu cita con el especialista indicado.</p>
+      <Button href="/cita/" variant="primary" icon="arrow-right" class="btn--block">Solicitar cita</Button>
+      <Button href="/contacto/" variant="ghost" icon="mail" class="btn--block">Enviar un mensaje</Button>
+      <p class="contact-cta__hours"><Icon name="clock" size={15} /> {site.hours}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-cta__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  .contact-cta__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-cta__content .lead {
+    max-width: 58ch;
+    color: rgba(255, 255, 255, 0.74);
+  }
+
+  .contact-cta__methods {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+
+  .contact-cta__methods a {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+    transition: background var(--transition), border-color var(--transition);
+  }
+
+  .contact-cta__methods a:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.09);
+    color: #fff;
+  }
+
+  .contact-cta__methods small {
+    display: block;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.68rem;
+    line-height: 1.2;
+  }
+
+  .contact-cta__methods strong {
+    display: block;
+    margin-top: 0.12rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .contact-cta__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: clamp(1.5rem, 3vw, 2rem);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .contact-cta__card-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: var(--color-accent-050);
+    color: var(--color-accent-600);
+  }
+
+  .contact-cta__card h3 {
+    color: var(--color-primary);
+    font-size: 1.4rem;
+  }
+
+  .contact-cta__card p {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .contact-cta__hours {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.15rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-muted) !important;
+    font-size: 0.78rem !important;
+  }
+
+  @media (max-width: 900px) {
+    .contact-cta__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-cta__card {
+      max-width: 520px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .contact-cta__methods {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

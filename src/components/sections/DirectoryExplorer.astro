@@ -1,0 +1,201 @@
+---
+import DoctorCard from '../cards/DoctorCard.astro';
+import Icon from '../ui/Icon.astro';
+
+const { doctors = [], specialties = [] } = Astro.props;
+
+type SpecialtyOption = { slug: string; label: string };
+
+const uniqueSpecialties = [...new Map<string, SpecialtyOption>(
+  specialties.map((s: any) => [s.slug, { slug: s.slug, label: s.label }] as [string, SpecialtyOption]),
+).values()].sort((a, b) => a.label.localeCompare(b.label, 'es'));
+---
+
+<div class="directory" data-directory>
+  <h2 class="sr-only">Listado de profesionales</h2>
+  <div class="directory__toolbar">
+    <label class="directory__search">
+      <Icon name="search" size={19} />
+      <span class="sr-only">Buscar médico</span>
+      <input type="search" placeholder="Buscar por nombre o especialidad…" data-directory-search />
+    </label>
+
+    <label class="directory__select">
+      <span class="sr-only">Filtrar por especialidad</span>
+      <select data-directory-specialty>
+        <option value="">Todas las especialidades</option>
+        {uniqueSpecialties.map((specialty) => (
+          <option value={specialty.slug}>{specialty.label}</option>
+        ))}
+      </select>
+    </label>
+
+    <p class="directory__count" data-directory-count>{doctors.length} profesionales</p>
+  </div>
+
+  <div class="directory__grid" data-directory-grid>
+    {doctors.map((doctor) => (
+      <div
+        class="directory__item"
+        data-director-item
+        data-name={`${doctor.name} ${doctor.specialtyLabel} ${doctor.role}`}
+        data-specialty={doctor.specialty}
+      >
+        <DoctorCard
+          name={doctor.name}
+          slug={doctor.slug}
+          specialtyLabel={doctor.specialtyLabel}
+          role={doctor.role}
+          schedule={doctor.schedule}
+          extension={doctor.extension}
+          photo={doctor.photo}
+        />
+      </div>
+    ))}
+  </div>
+
+  <div class="directory__empty" data-directory-empty hidden>
+    <Icon name="search" size={26} />
+    <p>No encontramos profesionales con esos criterios.</p>
+    <span>Prueba con otro nombre o especialidad.</span>
+  </div>
+</div>
+
+<style>
+  .directory__toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px auto;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1.75rem;
+  }
+
+  .directory__search {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 50px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: #fff;
+  }
+
+  .directory__search :global(svg) {
+    flex: 0 0 auto;
+    color: var(--color-soft);
+  }
+
+  .directory__search input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--color-text);
+  }
+
+  .directory__select select {
+    width: 100%;
+    min-height: 50px;
+    padding: 0 0.9rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: var(--color-text);
+  }
+
+  .directory__count {
+    justify-self: end;
+    color: var(--color-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .directory__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .directory__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 3rem 1rem;
+    color: var(--color-muted);
+    text-align: center;
+  }
+
+  .directory__empty p {
+    color: var(--color-primary);
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  .directory__empty span {
+    font-size: 0.86rem;
+  }
+
+  @media (max-width: 1100px) {
+    .directory__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 860px) {
+    .directory__toolbar {
+      grid-template-columns: 1fr;
+    }
+
+    .directory__count {
+      justify-self: start;
+    }
+
+    .directory__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .directory__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script>
+  // @ts-nocheck
+  document.querySelectorAll('[data-directory]').forEach((root) => {
+    const search = root.querySelector('[data-directory-search]');
+    const select = root.querySelector('[data-directory-specialty]');
+    const items = [...root.querySelectorAll('[data-director-item]')];
+    const count = root.querySelector('[data-directory-count]');
+    const empty = root.querySelector('[data-directory-empty]');
+
+    const normalize = (value = '') =>
+      value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+    const apply = () => {
+      const query = normalize(search?.value || '');
+      const specialty = select?.value || '';
+      let visible = 0;
+
+      items.forEach((item) => {
+        const matchesText = !query || normalize(item.dataset.name).includes(query);
+        const matchesSpecialty = !specialty || item.dataset.specialty === specialty;
+        const show = matchesText && matchesSpecialty;
+        item.hidden = !show;
+        if (show) visible += 1;
+      });
+
+      if (count) count.textContent = `${visible} ${visible === 1 ? 'profesional' : 'profesionales'}`;
+      if (empty) empty.hidden = visible !== 0;
+    };
+
+    search?.addEventListener('input', apply);
+    select?.addEventListener('change', apply);
+    apply();
+  });
+</script>

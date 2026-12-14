@@ -1,0 +1,160 @@
+---
+import NewsCard from '../cards/NewsCard.astro';
+import Icon from '../ui/Icon.astro';
+
+const { items = [] } = Astro.props;
+const categories = ['Todas', ...new Set(items.map((item) => item.category))];
+const initial = 9;
+---
+
+<div class="news-explorer" data-news-explorer>
+  <h2 class="sr-only">Listado de noticias</h2>
+  <div class="news-explorer__toolbar">
+    <div class="news-explorer__filters" role="group" aria-label="Filtrar noticias por categoría">
+      {categories.map((category, index) => (
+        <button
+          type="button"
+          class:list={['news-filter', index === 0 && 'is-active']}
+          data-news-filter={category}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+        >
+          {category}
+        </button>
+      ))}
+    </div>
+    <p class="news-explorer__count" data-news-count>{items.length} noticias</p>
+  </div>
+
+  <div class="grid grid--3" data-news-grid>
+    {items.map((item, index) => (
+      <div
+        data-news-item
+        data-category={item.category}
+        hidden={index >= initial ? true : undefined}
+      >
+        <NewsCard
+          title={item.title}
+          slug={item.slug}
+          category={item.category}
+          excerpt={item.excerpt}
+          cover={item.cover}
+          date={item.date}
+        />
+      </div>
+    ))}
+  </div>
+
+  <div class="news-explorer__more">
+    <button class="btn btn--ghost" type="button" data-news-more>
+      Mostrar más noticias
+      <Icon name="chevron-down" size={18} />
+    </button>
+  </div>
+</div>
+
+<style>
+  .news-explorer__toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .news-explorer__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .news-filter {
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: background var(--transition), border-color var(--transition), color var(--transition);
+  }
+
+  .news-filter:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .news-filter.is-active {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: #fff;
+  }
+
+  .news-explorer__count {
+    color: var(--color-muted);
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .news-explorer__more {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+
+  .news-explorer__more .btn :global(svg) {
+    transition: transform var(--transition);
+  }
+
+  @media (max-width: 640px) {
+    .news-explorer__toolbar {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+
+<script>
+  // @ts-nocheck
+  document.querySelectorAll('[data-news-explorer]').forEach((root) => {
+    const items = [...root.querySelectorAll('[data-news-item]')];
+    const filters = [...root.querySelectorAll('[data-news-filter]')];
+    const more = root.querySelector('[data-news-more]');
+    const count = root.querySelector('[data-news-count]');
+    const step = 9;
+    let active = 'Todas';
+    let visible = step;
+
+    const apply = () => {
+      const matched = items.filter((item) => active === 'Todas' || item.dataset.category === active);
+      items.forEach((item) => {
+        item.hidden = true;
+      });
+      matched.forEach((item, index) => {
+        item.hidden = index >= visible;
+      });
+      if (count) count.textContent = `${matched.length} ${matched.length === 1 ? 'noticia' : 'noticias'}`;
+      if (more) more.hidden = matched.length <= visible;
+    };
+
+    filters.forEach((button) => {
+      button.addEventListener('click', () => {
+        active = button.dataset.newsFilter || 'Todas';
+        visible = step;
+        filters.forEach((item) => {
+          const isActive = item === button;
+          item.classList.toggle('is-active', isActive);
+          item.setAttribute('aria-pressed', String(isActive));
+        });
+        apply();
+      });
+    });
+
+    more?.addEventListener('click', () => {
+      visible += step;
+      apply();
+    });
+
+    apply();
+  });
+</script>

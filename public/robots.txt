@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gabrieldev-210.github.io/demo_inden/sitemap-index.xml

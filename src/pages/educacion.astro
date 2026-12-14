@@ -1,0 +1,213 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/ui/PageHero.astro';
+import Section from '../components/ui/Section.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import StatGrid from '../components/ui/StatGrid.astro';
+import Icon from '../components/ui/Icon.astro';
+import Button from '../components/ui/Button.astro';
+import ContactCTA from '../components/sections/ContactCTA.astro';
+
+const stats = [
+  { value: '+300', label: 'egresados', detail: 'Especialistas formados' },
+  { value: '3', label: 'programas', detail: 'Residencias y fellow' },
+  { value: '1988', label: 'primera residencia', detail: 'Diabetes y Nutrición' },
+  { value: '3', label: 'avales', detail: 'UNIBE, MSP y MESCYT' },
+];
+
+const programs = [
+  {
+    icon: 'droplets',
+    title: 'Diabetología y Nutrición',
+    since: 'Desde 1988',
+    text: 'Formación integral para el manejo clínico y preventivo del paciente diabético, con énfasis en nutrición, obesidad y trabajo multidisciplinario.',
+    points: ['Asistencia clínica y preventiva', 'Manejo de complicaciones', 'Nutrición y obesidad', 'Trabajo en equipo'],
+  },
+  {
+    icon: 'eye',
+    title: 'Oftalmología',
+    since: 'Desde 1991',
+    text: 'Programa orientado al diagnóstico y manejo de las complicaciones oculares de la diabetes, con atención también a pacientes no diabéticos.',
+    points: ['Retina y vítreo', 'Segmento anterior', 'Glaucoma', 'Oftalmología pediátrica y estrabismo'],
+  },
+  {
+    icon: 'footprints',
+    title: 'Fellow de Pie Diabético',
+    since: 'Desde 2011',
+    text: 'Formación práctica para cirujanos generales en diagnóstico, tratamiento y prevención de las complicaciones del pie diabético.',
+    points: ['Rotaciones clínicas', 'Sesiones supervisadas', 'Prevención y tratamiento', 'Atención integral'],
+  },
+];
+---
+
+<BaseLayout
+  title="Educación y postgrados"
+  description="Residencias y programas de formación del INDEN: Diabetología y Nutrición, Oftalmología y Fellow de Pie Diabético, avalados por UNIBE, MSP y MESCYT."
+>
+  <PageHero
+    eyebrow="Formación"
+    title="Educación que transforma la salud"
+    description="El INDEN es un hospital escuela. Formamos especialistas con excelencia clínica, visión humana y compromiso con la investigación."
+    image="/images/services/residencias.jpg"
+    imageAlt="Graduación de especialistas del INDEN"
+    breadcrumbs={[{ label: 'Formación', href: '/educacion/' }, { label: 'Educación y postgrados' }]}
+  >
+    <div class="cluster" style="margin-top: .6rem;">
+      <Button href="/contacto/" icon="mail">Solicitar información</Button>
+      <Button href="/investigacion/" variant="ghost" icon="microscope">Conoce la investigación</Button>
+    </div>
+  </PageHero>
+
+  <Section>
+    <div class="edu-intro">
+      <div class="stack stack-md">
+        <p class="eyebrow">Hospital escuela</p>
+        <h2>Más de tres décadas formando especialistas</h2>
+        <p class="lead">
+          Desde 1988, el INDEN ha graduado a más de 300 especialistas nacionales e internacionales.
+          Nuestros programas combinan práctica clínica, docencia e investigación.
+        </p>
+        <p>
+          Las tres especialidades están avaladas por la Universidad Iberoamericana (UNIBE), el Ministerio de Salud Pública
+          y el Ministerio de Educación Superior, Ciencia y Tecnología (MESCYT).
+        </p>
+      </div>
+      <div class="edu-intro__stats">
+        <StatGrid stats={stats} />
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="soft">
+    <SectionHeading
+      eyebrow="Programas"
+      title="Nuestras especialidades de formación"
+      description="Programas diseñados para formar profesionales capaces de responder a las necesidades de la población."
+    />
+    <div class="grid grid--3">
+      {programs.map((program) => (
+        <article class="card program-card">
+          <div class="card__body">
+            <div class="program-card__top">
+              <span class="icon-badge"><Icon name={program.icon} size={24} /></span>
+              <span class="badge badge--accent">{program.since}</span>
+            </div>
+            <h3>{program.title}</h3>
+            <p>{program.text}</p>
+            <ul>
+              {program.points.map((point) => (
+                <li><Icon name="check" size={15} /> {point}</li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section>
+    <div class="continuada">
+      <div class="continuada__media">
+        <img src="/images/research.jpg" alt="Educación continuada e investigación" loading="lazy" />
+      </div>
+      <div class="stack stack-md">
+        <p class="eyebrow">Educación continuada</p>
+        <h2>Aprendizaje que no se detiene</h2>
+        <p class="lead">
+          Ofrecemos conferencias, simposios y cursos en línea para mantener actualizados a los profesionales
+          de la salud en los últimos avances del tratamiento y manejo de la diabetes.
+        </p>
+        <p>
+          Nuestros programas están dirigidos por expertos y ofrecen créditos de educación médica continua.
+        </p>
+        <div class="cluster">
+          <Button href="/contacto/" icon="mail">Más información</Button>
+          <Button href="/investigacion/" variant="ghost" icon="arrow-right">Investigación</Button>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <ContactCTA />
+</BaseLayout>
+
+<style>
+  .edu-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .edu-intro__stats {
+    display: grid;
+  }
+
+  .edu-intro__stats :global(.stats) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .program-card .card__body {
+    gap: 0.7rem;
+    padding: 1.5rem;
+  }
+
+  .program-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .program-card h3 {
+    font-size: 1.18rem;
+  }
+
+  .program-card p {
+    color: var(--color-muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .program-card ul {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 0.35rem;
+    list-style: none;
+  }
+
+  .program-card li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--color-muted);
+    font-size: 0.82rem;
+  }
+
+  .program-card li :global(svg) {
+    color: var(--color-accent);
+  }
+
+  .continuada {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .continuada__media img {
+    width: 100%;
+    aspect-ratio: 4 / 3.2;
+    border-radius: var(--radius-lg);
+    object-fit: cover;
+    box-shadow: var(--shadow-md);
+  }
+
+  @media (max-width: 900px) {
+    .edu-intro,
+    .continuada {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

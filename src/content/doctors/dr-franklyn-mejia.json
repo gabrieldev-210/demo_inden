@@ -1,0 +1,13 @@
+{
+  "name": "Dr. Franklyn Mejía",
+  "slug": "dr-franklyn-mejia",
+  "specialty": "cardiologia-y-medicina-interna",
+  "specialtyLabel": "Cardiología y Medicina Interna",
+  "role": "",
+  "phone": "809-385-0451",
+  "extension": "701",
+  "schedule": "7:30 am / 12:00 m",
+  "photo": "/images/doctors/dr-franklyn-mejia.jpg",
+  "featured": false,
+  "order": 31
+}
